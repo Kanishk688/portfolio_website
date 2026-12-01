@@ -299,14 +299,56 @@ img, video { display: block; max-width: 100%; }
    html.ready  = loader khatam, hero andar aa sakta hai
    ============================================================ */
 
-/* cursor ke peeche behti ink: sab ke PEECHE, cards ke beech se dikhti hai */
-#ink {
+/* GLOSSY BACKGROUND — sab ke peeche, apni jagah tika hua.
+   Gehra neela-baingani resham: upar se roshni, teen bade halke rang ke gole jo
+   bahut dheere tairte hain, aur do tirchhi chamak ki pattiyan (sheesh jaisi) jo
+   dheere-dheere sarakti hain. Cursor se kuch nahi badalta. */
+#bg {
   position: fixed; inset: 0; z-index: -1;
-  width: 100vw; height: 100vh; height: 100lvh;
+  overflow: hidden;
   pointer-events: none;
-  opacity: .9;
+  background:
+    radial-gradient(90% 55% at 50% -12%, rgba(150, 132, 255, .34) 0%, rgba(90, 76, 210, .12) 45%, transparent 70%),
+    radial-gradient(70% 50% at 50% 112%, rgba(255, 190, 90, .10) 0%, transparent 65%),
+    linear-gradient(165deg, #0d0e2b 0%, #15163f 46%, #0a0b20 100%);
 }
-html:not(.fx-on) #ink { display: none; }
+#bg i {
+  position: absolute;
+  width: 70vmax; height: 70vmax;
+  border-radius: 50%;
+  will-change: transform;
+  animation: bg-drift 32s ease-in-out infinite alternate;
+}
+#bg i:nth-child(1) { left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(124, 96, 255, .42), rgba(124, 96, 255, .12) 55%, transparent); }
+#bg i:nth-child(2) { right: -28vmax; top: 12%; background: radial-gradient(closest-side, rgba(46, 120, 255, .30), rgba(46, 120, 255, .08) 55%, transparent); animation-duration: 40s; animation-delay: -12s; }
+#bg i:nth-child(3) { left: 18%; bottom: -42vmax; background: radial-gradient(closest-side, rgba(255, 112, 150, .18), rgba(255, 150, 80, .06) 55%, transparent); animation-duration: 46s; animation-delay: -20s; }
+@keyframes bg-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+  100% { transform: translate3d(-5vmax, 9vmax, 0) scale(.94); }
+}
+/* tirchhi chamak */
+#bg b {
+  position: absolute; inset: -40% -60%;
+  background: linear-gradient(112deg,
+    transparent 40%,
+    rgba(255,255,255,.035) 45%,
+    rgba(255,255,255,.115) 49.2%,
+    rgba(255,255,255,.16) 50%,
+    rgba(255,255,255,.05) 51.5%,
+    transparent 57%);
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: bg-sheen 22s ease-in-out infinite alternate;
+}
+#bg b:last-child {
+  background: linear-gradient(112deg, transparent 58%, rgba(190,180,255,.05) 64%, rgba(190,180,255,.10) 67%, transparent 73%);
+  animation-duration: 30s; animation-delay: -9s;
+}
+@keyframes bg-sheen {
+  from { transform: translate3d(-14%, 0, 0); }
+  to   { transform: translate3d(14%, 0, 0); }
+}
 
 /* film grain, sabse upar, bahut halka */
 .grain {

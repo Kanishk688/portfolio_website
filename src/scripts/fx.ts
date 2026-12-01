@@ -1,6 +1,6 @@
 // FX — site ka saara "zinda" hissa ek jagah.
 //   1. smooth scroll (Lenis) + upar progress line
-//   2. fluid ink jo cursor ke peeche behti hai (splash.js)
+//   2. (background ab CSS ka hai: global.css me #bg — glossy, cursor se nahi hilta)
 //   3. custom cursor: video pe "Play", kitaab pe "Open", image pe "Zoom"
 //   4. magnetic buttons, 3D tilt cards (chamak ke saath)
 //   5. headline ke akshar cursor ke paas aate hi phailte hain
@@ -11,7 +11,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { mountSplash } from './splash.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,20 +101,6 @@ function init() {
 
   const prog = document.getElementById('prog');
   if (prog) lenis.on('scroll', () => { prog.style.transform = `scaleX(${lenis.progress || 0})`; });
-
-  // ================= 2. fluid ink =================
-  const ink = document.getElementById('ink') as HTMLCanvasElement | null;
-  if (ink) {
-    const stop = mountSplash(ink, {
-      // paas-paas ke rang (peela > naarangi > gulaabi > baingani) taaki milke maila na ho
-      colors: ['#ffc531', '#ff7a3d', '#ff4f9a', '#7a5cff'],
-      colorSpeed: 0.3,
-      quality: isFine ? 'medium' : 'low',
-      intensity: 2.4, size: 1.15, trail: 1.3, swirl: 4, shading: 1, glow: 0,
-      intro: location.pathname === '/',
-    });
-    if (stop) undo.push(stop);
-  }
 
   // ================= 3. custom cursor =================
   const cur = document.getElementById('cur');
