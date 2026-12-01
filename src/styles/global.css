@@ -134,33 +134,91 @@ img, video { display: block; max-width: 100%; }
 .proj-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-  gap: 1.1rem;
+  gap: 1.5rem 1.4rem;
 }
-/* Card: poori image, naam image ke upar neeche likha */
+/* Card: poori image, naam image ke upar neeche likha.
+   Clickable dikhne ke liye: peeche panno ki gaddi (stack), peela button,
+   aur hover pe card uthta hai. */
 .proj-card {
   position: relative;
   display: block;
   color: #fff;
   aspect-ratio: 4 / 3;
   border-radius: var(--r-lg);
-  overflow: hidden;
   background: var(--raised);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 18px 40px rgba(0,0,0,.3);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.1),
+    5px 5px 0 -1px #2a2c5e, 5px 5px 0 0 rgba(255,255,255,.1),
+    10px 10px 0 -2px #1f2150, 10px 10px 0 -1px rgba(255,255,255,.07),
+    0 22px 40px rgba(0,0,0,.35);
   isolation: isolate;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
 }
-.proj-card .thumb, .proj-card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.proj-card .thumb img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.proj-card::after {
+.proj-card .thumb { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.proj-card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.proj-card .thumb::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,9,26,.92) 0%, rgba(8,9,26,.5) 28%, transparent 55%);
-  z-index: 1;
+  background: linear-gradient(to top, rgba(8,9,26,.96) 0%, rgba(8,9,26,.78) 26%, rgba(8,9,26,.25) 52%, transparent 68%);
 }
 .proj-card .cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1rem 1.1rem 1.05rem; }
-.proj-card .h-card { color: #fff; }
-.proj-card .meta { margin-top: 0.2rem; color: rgba(255,255,255,.72); }
+.proj-card .h-card { color: #fff; text-shadow: 0 1px 12px rgba(8,9,26,.8); }
+.proj-card .cap-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.6rem; }
+
+/* peela button: "See 95 illustrations →" */
+.proj-card .open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.7rem 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-weight: 680;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  transition: background .2s ease, padding .2s ease;
+}
+.proj-card .open svg { flex: none; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+
+/* bade card pe: andar ki images ki jhalak */
+.proj-card .peek { display: flex; align-items: center; flex: none; }
+.proj-card .peek img, .proj-card .peek-more {
+  width: 3.1rem; height: 3.1rem;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  object-fit: cover;
+  background: var(--raised);
+  box-shadow: 0 6px 14px rgba(0,0,0,.4);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.proj-card .peek > * + * { margin-left: -0.7rem; }
+.proj-card .peek-more {
+  display: grid; place-items: center;
+  background: var(--sun-ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: -0.01em;
+}
+
+.proj-card:hover, .proj-card:focus-visible {
+  transform: translate(-3px, -5px);
+  box-shadow:
+    0 0 0 2px var(--sun),
+    7px 7px 0 -1px #2a2c5e, 7px 7px 0 0 rgba(255,255,255,.14),
+    14px 14px 0 -2px #1f2150, 14px 14px 0 -1px rgba(255,255,255,.09),
+    0 30px 55px rgba(0,0,0,.5);
+}
 .proj-card:hover .thumb img { transform: scale(1.05); }
-.proj-card:hover { box-shadow: 0 0 0 2px var(--sun), 0 22px 50px rgba(0,0,0,.45); }
+.proj-card:hover .open { background: #ffd966; padding-right: 0.55rem; }
+.proj-card:hover .open svg { transform: translateX(4px); }
+.proj-card:hover .peek img:nth-child(1) { transform: translateY(-4px) rotate(-4deg); }
+.proj-card:hover .peek img:nth-child(2) { transform: translateY(-7px); }
+.proj-card:hover .peek img:nth-child(3) { transform: translateY(-4px) rotate(4deg); }
+.proj-card:active { transform: translate(0, 0) scale(.985); }
 
 /* Home page ka "bento": pehli kitaab badi, baaki chhoti, koi khaali jagah nahi */
 .bento {
@@ -168,22 +226,40 @@ img, video { display: block; max-width: 100%; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: clamp(11rem, 15vw, 14.5rem);
   grid-auto-flow: dense;
-  gap: 1.1rem;
+  gap: 1.5rem 1.4rem;
 }
 .bento .proj-card { aspect-ratio: auto; }
 .bento .is-feature { grid-column: span 2; grid-row: span 2; }
 .bento .is-feature .h-card { font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -0.02em; }
 .bento .is-feature .cap { padding: 1.4rem 1.5rem 1.5rem; }
+.bento .is-feature .open { font-size: 1rem; padding: 0.6rem 0.9rem 0.6rem 1.1rem; }
+.bento .is-feature:hover .open { padding-right: 0.75rem; }
 .bento .is-wide { grid-column: span 2; }
 .bento .is-full { grid-column: 1 / -1; }
 @media (max-width: 900px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(9.5rem, 30vw, 13rem); gap: 0.75rem; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(10.5rem, 32vw, 13rem); gap: 1.1rem 1rem; }
+  .proj-card, .proj-card:hover {
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.1),
+      4px 4px 0 -1px #2a2c5e, 4px 4px 0 0 rgba(255,255,255,.1),
+      8px 8px 0 -2px #1f2150, 8px 8px 0 -1px rgba(255,255,255,.07),
+      0 16px 30px rgba(0,0,0,.35);
+  }
+  .proj-card .cap-row { margin-top: 0.45rem; }
+  .bento .proj-card:not(.is-feature) .open { font-size: 0.76rem; padding: 0.36rem 0.5rem 0.36rem 0.65rem; gap: 0.25rem; }
+  .bento .proj-card:not(.is-feature):not(.is-wide-sm) .open-verb { display: none; }
+  .bento .proj-card:not(.is-feature) .open svg { width: 13px; height: 13px; }
+  .bento .is-feature .open { font-size: 0.9rem; padding: 0.5rem 0.7rem 0.5rem 0.9rem; }
+  .proj-card .peek img, .proj-card .peek-more { width: 2.5rem; height: 2.5rem; border-radius: 8px; font-size: 0.78rem; }
   .bento .is-feature { grid-row: span 2; }
   .bento .is-wide { grid-column: span 1; }
   .bento .is-wide-sm { grid-column: span 2; }
   .proj-card .cap { padding: 0.75rem 0.8rem 0.8rem; }
   .bento .proj-card:not(.is-feature) .h-card { font-size: 0.98rem; }
-  .bento .proj-card:not(.is-feature) .meta { font-size: 0.8rem; }
+}
+
+@media (max-width: 370px) {
+  .proj-card .peek { display: none; }
 }
 
 /* ---------- markdown body on project pages ---------- */

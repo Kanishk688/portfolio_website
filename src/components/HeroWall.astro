@@ -32,6 +32,7 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
     </button>
   ))}
 </div>
+<p class="stage-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg>Tap any reel to watch it with sound</p>
 
 <script>
   function setupStage() {
@@ -111,16 +112,38 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
     transform: translateY(-8px);
     box-shadow: 0 0 0 3px var(--sun), 0 30px 60px rgba(0,0,0,.55);
   }
+  /* bada PLAY button beech me — dekhte hi lage ki ye video chalti hai */
   .reel-play {
     position: absolute;
-    left: 0.7rem; bottom: 0.7rem;
+    left: 50%; top: 50%;
+    translate: -50% -50%;
     display: grid; place-items: center;
-    width: 2.5rem; height: 2.5rem;
+    width: 3.5rem; height: 3.5rem;
     border-radius: 50%;
     background: var(--sun);
     color: var(--sun-ink);
-    box-shadow: 0 6px 16px rgba(0,0,0,.35);
+    box-shadow: 0 0 0 5px rgba(255,197,49,.22), 0 10px 26px rgba(0,0,0,.5);
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s ease;
   }
+  .reel-play svg { width: 24px; height: 24px; translate: 1px 0; }
+  .reel-play::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--sun);
+    animation: reel-ring 2.6s ease-out infinite;
+  }
+  @keyframes reel-ring {
+    0% { transform: scale(1); opacity: .8; }
+    70%, 100% { transform: scale(1.75); opacity: 0; }
+  }
+  .lv1 .reel-play { width: 3rem; height: 3rem; }
+  .lv2 .reel-play { width: 2.6rem; height: 2.6rem; }
+  .lv2 .reel-play svg { width: 19px; height: 19px; }
+  .lv1 .reel-play::before { animation-delay: .5s; }
+  .lv2 .reel-play::before { animation-delay: 1s; }
+  .reel:hover .reel-play { transform: scale(1.14); background: #ffd966; }
+  .reel:active .reel-frame { transform: translateY(-2px) scale(.985); }
   .reel-title {
     font-weight: 620;
     font-size: 0.95rem;
@@ -129,6 +152,15 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
   }
   .lv0 .reel-title { font-size: 1.02rem; }
   .lv2 .reel-title { font-size: 0.85rem; color: var(--night-dim); }
+
+  .stage-hint {
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    margin: 0.4rem 0 0;
+    color: var(--night-dim);
+    font-size: 0.92rem;
+    font-weight: 550;
+  }
+  .stage-hint svg { color: var(--sun); }
 
   /* tablet: 4 reels */
   @media (max-width: 900px) {

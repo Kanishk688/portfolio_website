@@ -18,7 +18,7 @@ const { e } = Astro.props;
     <dl class="exp-nums">
       {e.numbers.map((x) => <div><dd>{x.n}</dd><dt>{x.label}</dt></div>)}
     </dl>
-    <a class="btn btn-line exp-btn" href={e.link.href}>{e.link.label}</a>
+    <a class="btn exp-btn" href={e.link.href}>{e.link.label}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
   </div>
 </article>
 
@@ -32,7 +32,10 @@ const { e } = Astro.props;
     overflow: hidden;
     box-shadow: 0 0 0 1px var(--line);
   }
+  .exp { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  .exp:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--sun), 0 22px 44px rgba(0,0,0,.4); }
   .exp-pics {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: minmax(0, 1fr);
@@ -42,6 +45,10 @@ const { e } = Astro.props;
     aspect-ratio: 16 / 9;
   }
   .exp-pics img { width: 100%; height: 100%; object-fit: cover; min-width: 0; min-height: 0; }
+  .exp-pics img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .exp-pics:hover img { transform: scale(1.06); }
+  .exp-btn svg { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .exp-btn:hover svg { transform: translateX(4px); }
   .exp-body {
     display: flex;
     flex-direction: column;

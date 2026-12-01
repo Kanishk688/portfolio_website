@@ -1,6 +1,8 @@
 ---
 // Ek video ka card. Screen pe aate hi bina-awaaz chalne lagta hai
 // (phone aur computer dono pe); click karo to player khulta hai (awaaz ke saath).
+// Dekhte hi "ye video hai, chalao" lage: beech me bada peela PLAY button
+// (halki lehar ke saath), neeche "Play with sound" aur video ki lambai.
 // Chalne wali clip: public/video/<id>-hero.mp4 (6 sec).
 import type { Video } from '../data/videos';
 interface Props { v: Video }
@@ -12,8 +14,9 @@ const { v } = Astro.props;
     <img src={`/video/${v.id}.webp`} alt="" loading="lazy" />
     <video muted loop playsinline preload="none" data-loop={`/video/${v.id}-hero.mp4`} aria-hidden="true"></video>
     <span class="vplay" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8.5 5v14l11.5-7z" fill="currentColor" /></svg>
     </span>
+    <span class="vsound" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg><span class="vs-long">Play with sound</span><span class="vs-short">Tap to play</span></span>
     <span class="vlen">{v.length}</span>
   </span>
   <span class="vtitle">{v.title}</span>
@@ -51,27 +54,87 @@ const { v } = Astro.props;
   }
   .vframe video { opacity: 0; transition: opacity .25s ease; }
   .vcard.is-live .vframe video { opacity: 1; }
-  .vcard:hover .vframe { box-shadow: 0 0 0 3px var(--sun); }
+  .vframe { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  /* neeche halka andhera, taaki "Play with sound" aur lambai saaf padhe */
+  .vframe::after {
+    content: "";
+    position: absolute; inset: auto 0 0 0; height: 34%;
+    background: linear-gradient(to top, rgba(6,7,20,.85), transparent);
+    pointer-events: none;
+  }
+  .vcard:hover .vframe, .vcard:focus-visible .vframe {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 3px var(--sun), 0 20px 40px rgba(0,0,0,.5);
+  }
+  .vcard:active .vframe { transform: scale(.985); }
+
+  /* bada PLAY button, bilkul beech me */
   .vplay {
     position: absolute;
-    left: 0.7rem; bottom: 0.7rem;
+    left: 50%; top: 46%;
+    z-index: 1;
+    translate: -50% -50%;
     display: grid; place-items: center;
-    width: 2.6rem; height: 2.6rem;
+    width: 3.6rem; height: 3.6rem;
     border-radius: 50%;
     background: var(--sun);
     color: var(--sun-ink);
-    transition: transform .2s ease;
+    box-shadow: 0 0 0 5px rgba(255,197,49,.22), 0 10px 26px rgba(0,0,0,.5);
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s ease;
   }
-  .vcard:hover .vplay { transform: scale(1.1); }
-  .vlen {
+  .vplay::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--sun);
+    animation: vring 2.6s ease-out infinite;
+  }
+  @keyframes vring {
+    0% { transform: scale(1); opacity: .8; }
+    70%, 100% { transform: scale(1.75); opacity: 0; }
+  }
+  .vcard:hover .vplay { transform: scale(1.14); background: #ffd966; }
+  .vcard:hover .vplay::before { animation-duration: 1.3s; }
+
+  .vsound, .vlen {
     position: absolute;
-    right: 0.6rem; bottom: 0.75rem;
-    padding: 0.15rem 0.45rem;
+    z-index: 1;
+    bottom: 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .vsound {
+    left: 0.6rem;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.32rem 0.55rem 0.32rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(6px);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+  }
+  .vcard:hover .vsound { background: var(--sun); color: var(--sun-ink); }
+  .vlen {
+    right: 0.6rem;
+    padding: 0.32rem 0.45rem;
     border-radius: 4px;
     background: rgba(0,0,0,.6);
-    color: #fff;
-    font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
+  }
+  .vs-short { display: none; }
+  /* card patla ho to chhota label, aur bhi patla ho to sirf nishaan —
+     taaki label kabhi video ki lambai se na takraye */
+  .vframe { container-type: inline-size; }
+  @container (max-width: 215px) {
+    .vs-long { display: none; }
+    .vs-short { display: inline; }
+  }
+  @container (max-width: 160px) {
+    .vs-short { display: none; }
+    .vsound { padding: 0.32rem 0.4rem; }
+    .vplay { width: 3rem; height: 3rem; }
   }
   .vtitle { font-weight: 620; font-size: 1rem; line-height: 1.25; }
   .vorig { font-size: 0.85rem; color: var(--night-dim); }

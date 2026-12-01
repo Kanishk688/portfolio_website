@@ -1,19 +1,44 @@
 ---
-// Ek kitaab / comic ka card: poori image, upar naam aur ek line —
-// kitni images, kab. size = 'feature' (badi) / 'wide' (do khaane chaudi).
+// Ek kitaab / comic ka card: poori image, upar naam aur ek PEELA BUTTON
+// ("See 95 illustrations →") — taaki dekhte hi lage ki ye khulta hai.
+// Card ke peeche panno ki gaddi dikhti hai (andar aur bhi hai), aur bade
+// card pe andar ki 3 images ki jhalak + "+20".
+// size = 'is-feature' (badi) / 'is-wide' (do khaane chaudi).
 import type { CollectionEntry } from 'astro:content';
 interface Props { p: CollectionEntry<'projects'>; size?: string }
 const { p, size = '' } = Astro.props;
 
-const n = p.data.gallery.filter((g) => typeof g === 'string' || !g.chapter?.startsWith('Rejected attempts')).length;
-const unit = p.data.medium === 'comics' ? 'pages' : 'illustrations';
-const year = p.data.date.getFullYear();
+const inside = p.data.gallery
+  .map((g) => (typeof g === 'string' ? { src: g, chapter: undefined } : g))
+  .filter((g) => !g.chapter?.startsWith('Rejected attempts'));
+const n = inside.length;
+const isComic = p.data.medium === 'comics';
+const unit = isComic ? 'pages' : 'illustrations';
+const verb = isComic ? 'Read' : 'See';
+const title = p.data.title.replace(/ — Textbook Illustrations$/, '');
+
+// Bade card pe: andar ki 3 alag-alag images (cover ko chhod ke), kitaab me door-door se
+const others = inside.filter((g) => g.src !== p.data.cover);
+const peek = size.includes('is-feature') && others.length >= 6
+  ? [0.15, 0.5, 0.85].map((f) => others[Math.floor(f * (others.length - 1))].src)
+  : [];
 ---
 
-<a class:list={['proj-card', size]} href={`/work/${p.id}/`}>
+<a class:list={['proj-card', size]} href={`/work/${p.id}/`} aria-label={`${title}: ${verb.toLowerCase()} all ${n} ${unit}`}>
   <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>
   <div class="cap">
-    <h3 class="h-card">{p.data.title.replace(/ — Textbook Illustrations$/, '')}</h3>
-    <p class="meta">{n} {unit}, {year}</p>
+    <h3 class="h-card">{title}</h3>
+    <div class="cap-row">
+      <span class="open">
+        <span><span class="open-verb">{verb} </span>{n} {unit}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+      {peek.length > 0 && (
+        <span class="peek" aria-hidden="true">
+          {peek.map((src) => <img src={src} alt="" loading="lazy" />)}
+          <span class="peek-more">+{n - peek.length}</span>
+        </span>
+      )}
+    </div>
   </div>
 </a>
