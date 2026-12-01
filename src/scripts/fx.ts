@@ -9,10 +9,8 @@
 //   8. pehli baar aane pe chhota loader
 // Jisne "kam motion" maanga ho (prefers-reduced-motion) uske liye sab band.
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -91,13 +89,34 @@ function init() {
   const isFine = fine.matches;
 
   // ================= 1. smooth scroll =================
-  const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -72 } });
-  lenis.on('scroll', ScrollTrigger.update);
+  const lenis = new Lenis({ lerp: 0.11 });
   const raf = (t: number) => lenis.raf(t * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
-  undo.push(() => { gsap.ticker.remove(raf); lenis.destroy(); ScrollTrigger.getAll().forEach((t) => t.kill()); });
+  undo.push(() => { gsap.ticker.remove(raf); lenis.destroy(); });
   $$('#vplayer, #lightbox').forEach((el) => el.setAttribute('data-lenis-prevent', ''));
+
+  // Isi page ke #links (header ke Videos / Illustration…, hero ke buttons, chapter chips):
+  // hum khud smooth scroll karte hain, taaki har baar sahi jagah ruke.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+    if (!a || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const bar = document.querySelector<HTMLElement>('.chips-bar');
+    const head = document.querySelector<HTMLElement>('.site-head');
+    const headH = head && getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
+    const off = headH + (bar && target.classList.contains('part') ? bar.offsetHeight : 0) + 16;
+    // jagah khud naapte hain (number), taaki CSS ka scroll-padding do baar na jude
+    const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - off);
+    lenis.scrollTo(y, { duration: 1.1, force: true });
+    history.pushState(null, '', url.hash);
+  }, { signal: ac.signal, capture: true });
 
   const prog = document.getElementById('prog');
   if (prog) lenis.on('scroll', () => { prog.style.transform = `scaleX(${lenis.progress || 0})`; });
@@ -321,23 +340,33 @@ function init() {
     if (!(end >= 10)) return;
     const o = { v: 0 };
     const final = dd.textContent!;
-    ScrollTrigger.create({
-      trigger: dd, start: 'top 92%', once: true,
-      onEnter: () => gsap.to(o, {
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      gsap.to(o, {
         v: end, duration: 1.6, ease: 'power3.out',
         onUpdate: () => { dd.textContent = Math.round(o.v).toLocaleString('en-US') + m[2]; },
         onComplete: () => { dd.textContent = final; },
-      }),
-    });
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    io.observe(dd);
+    undo.push(() => { io.disconnect(); gsap.killTweensOf(o); dd.textContent = final; });
   });
 
   // images thodi dheere chalti hain (parallax) — bade cards ke andar
-  $$('.bento .is-feature .thumb img, .bento .is-full .thumb img').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -5 }, {
-      yPercent: 5, ease: 'none',
-      scrollTrigger: { trigger: img.closest('.proj-card'), start: 'top bottom', end: 'bottom top', scrub: true },
+  const par = $$('.bento .is-feature .thumb img, .bento .is-full .thumb img').map((img) => ({ img, card: img.closest<HTMLElement>('.proj-card')! }));
+  if (par.length) {
+    const move = () => par.forEach(({ img, card }) => {
+      const r = card.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const t = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);   // 0 = neeche se aaya, 1 = upar nikal gaya
+      img.style.translate = `0 ${((t - 0.5) * 8).toFixed(2)}%`;
     });
-  });
+    par.forEach(({ img }) => { img.style.scale = '1.1'; });
+    lenis.on('scroll', move);
+    move();
+    undo.push(() => par.forEach(({ img }) => { img.style.translate = ''; img.style.scale = ''; }));
+  }
 
   // ================= 8. loader =================
   const loader = document.getElementById('loader');
@@ -360,7 +389,6 @@ function init() {
     requestAnimationFrame(done);
   }
 
-  requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
 document.addEventListener('astro:page-load', init);

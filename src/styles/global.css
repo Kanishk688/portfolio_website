@@ -38,8 +38,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--nigh
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }
 .lenis.lenis-stopped { overflow: clip; }
+/* video player khula ho to peeche ka page na hile */
+html:has(#vplayer[open]) { overflow: hidden; }
+#vplayer { overscroll-behavior: contain; }
 
 body {
+  overflow-x: clip;   /* tirchhi patti (marquee) ke kone page ko side me na khiskaayein */
   background: transparent;
   color: var(--ink);
   font-family: var(--font);
