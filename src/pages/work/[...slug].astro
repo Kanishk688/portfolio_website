@@ -221,7 +221,7 @@ let idx = 0;
 </Layout>
 
 <style>
-  .p-head { background: var(--night); color: var(--night-ink); padding-block: 2rem 2.5rem; }
+  .p-head { color: var(--night-ink); padding-block: 2rem 2.5rem; }
   .p-head .lede { color: var(--night-dim); margin-top: 1rem; }
   .back {
     display: inline-flex; align-items: center; gap: 0.4rem;
@@ -234,7 +234,7 @@ let idx = 0;
   .back::before { content: "\2190"; transition: transform .2s ease; }
   .back:hover { color: var(--sun); box-shadow: inset 0 0 0 2px var(--sun); }
   .back:hover::before { transform: translateX(-3px); }
-  .p-title { margin-top: 1.25rem; font-size: clamp(2.2rem, 5vw, 3.75rem); max-width: 22ch; }
+  .p-title { margin-top: 1.5rem; font-size: clamp(2.6rem, 7vw, 6.4rem); max-width: 16ch; }
 
   .facts {
     display: flex;
@@ -278,7 +278,7 @@ let idx = 0;
     gap: 1rem;
     margin-bottom: 1.25rem;
   }
-  .part-head h2 { font-weight: 680; font-size: 1.35rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .part-head h2 { font-weight: 780; font-variation-settings: "wdth" 80; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -0.01em; line-height: 1.1; }
 
   .plates { columns: 3 16rem; column-gap: 1.25rem; }
   .plates-comic { columns: 4 13rem; }

@@ -51,10 +51,12 @@ const comicSizes = sizes(comics.length);
   <!-- ====================== HERO ====================== -->
   <section class="night hero">
     <div class="wrap hero-top">
-      <div>
-        <p class="hello">Kanishk Kumar Verma, creative technologist</p>
-        <h1 class="h-hero hero-h1">I build the systems behind generative media, not one&#8209;off outputs.</h1>
-      </div>
+      <p class="hello">Kanishk Kumar Verma, creative technologist</p>
+      <h1 class="h-hero hero-h1" data-prox aria-label="I build the systems behind generative media, not one-off outputs.">
+        <span class="hl"><span>I build the systems</span></span>
+        <span class="hl"><span>behind generative media,</span></span>
+        <span class="hl"><span>not one&#8209;off outputs.</span></span>
+      </h1>
       <div class="hero-side">
         <p class="lede">
           An agent pipeline that turns textbook manuscripts into print-ready art, and 3D video
@@ -77,6 +79,17 @@ const comicSizes = sizes(comics.length);
       </dl>
     </div>
   </section>
+
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      {[0, 1].map(() => (
+        <span class="mq-set">
+          <span>3D explainers</span><i></i><span class="mq-fill">Textbook illustration</span><i></i><span>Comics</span><i></i><span class="mq-fill">Video rendered in code</span><i></i><span>AI pipelines</span><i></i>
+        </span>
+      ))}
+    </div>
+  </div>
 
   <!-- ====================== VIDEOS ====================== -->
   <section id="videos" class="night sec glow-videos">
@@ -174,11 +187,22 @@ const comicSizes = sizes(comics.length);
     </div>
   </section>
 
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      {[0, 1].map(() => (
+        <span class="mq-set">
+          <span>Three.js</span><i></i><span class="mq-fill">Blender</span><i></i><span>Claude Code</span><i></i><span class="mq-fill">Shaders</span><i></i><span>HyperFrames</span><i></i><span class="mq-fill">ElevenLabs</span><i></i><span>Python</span><i></i>
+        </span>
+      ))}
+    </div>
+  </div>
+
   <!-- ====================== CONTACT ====================== -->
   <section id="contact" class="night contact">
     <div class="wrap">
       <h2 class="contact-h">Hiring for generative media, or have a project in mind?</h2>
-      <a class="contact-mail" href="mailto:kanishkverma688@gmail.com">kanishkverma688@gmail.com</a>
+      <a class="contact-mail" data-prox href="mailto:kanishkverma688@gmail.com">kanishkverma688@gmail.com</a>
       <div class="hero-cta">
         <a class="btn" href="mailto:kanishkverma688@gmail.com">Email me</a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/kanishk-verma-b0929021b/" target="_blank" rel="noopener">LinkedIn</a>
@@ -198,17 +222,18 @@ const comicSizes = sizes(comics.length);
       radial-gradient(52rem 38rem at 78% 28%, rgba(122, 92, 255, 0.22), transparent 62%),
       radial-gradient(36rem 26rem at 8% 100%, rgba(255, 197, 49, 0.10), transparent 60%);
   }
-  .hero-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 1.5rem 4rem;
-    align-items: end;
-    padding-block: clamp(2.25rem, 4vw, 3rem) clamp(0.75rem, 1.5vw, 1.25rem);
+  .hero-top { padding-block: clamp(2rem, 4vw, 3.25rem) clamp(0.75rem, 1.5vw, 1.25rem); }
+  .hello { color: var(--sun); font-weight: 600; margin: 0 0 1.1rem; font-size: 1.1rem; }
+  .hero-h1 { font-size: clamp(2.7rem, 6.9vw, 6.6rem); }
+  .hero-h1 .hl { display: block; overflow: clip; overflow-clip-margin: 0.12em; white-space: nowrap; }
+  .hero-h1 .hl > span { display: inline-block; }
+  .hero-side {
+    display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+    gap: 1.25rem 3rem; margin-top: clamp(1.25rem, 2.4vw, 2rem);
   }
-  .hero-h1 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); hyphens: manual; max-width: 16ch; }
-  .hello { color: var(--sun); font-weight: 600; margin: 0 0 1rem; font-size: 1.1rem; }
-  .hero-side .lede { margin: 0; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hero-side .lede { margin: 0; max-width: 46ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .about .hero-cta, .contact .hero-cta { margin-top: 1.75rem; }
   .hero .stats { margin-top: 2rem; }
 
   .stats {
@@ -221,7 +246,7 @@ const comicSizes = sizes(comics.length);
     border-top: 1px solid rgba(255,255,255,.12);
   }
   .stats div { display: flex; flex-direction: column-reverse; }
-  .stats dd { margin: 0; font-weight: 750; font-size: 1.6rem; letter-spacing: -0.02em; color: var(--night-ink); line-height: 1.1; }
+  .stats dd { margin: 0; font-weight: 800; font-variation-settings: "wdth" 75; font-size: clamp(2.4rem, 4.4vw, 3.9rem); letter-spacing: -0.02em; color: var(--night-ink); line-height: 0.95; font-variant-numeric: tabular-nums; }
   .stats dt { font-size: 0.85rem; color: var(--night-dim); }
 
   /* ---------- sections ---------- */
@@ -268,19 +293,21 @@ const comicSizes = sizes(comics.length);
     border-top: 1px solid var(--line);
   }
   .contact-h {
-    font-weight: 720;
-    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    max-width: 24ch;
+    font-weight: 800;
+    font-variation-settings: "wdth" 75;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 5.6vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
     text-wrap: balance;
   }
   .contact-mail {
     display: inline-block;
-    margin-top: 1.25rem;
+    margin-top: 1.75rem;
     color: var(--sun);
     font-weight: 700;
-    font-size: clamp(1.3rem, 4.6vw, 3.6rem);
+    font-size: clamp(1.25rem, 4.4vw, 3.6rem);
     letter-spacing: -0.03em;
     line-height: 1.1;
     overflow-wrap: anywhere;
@@ -292,11 +319,12 @@ const comicSizes = sizes(comics.length);
   .contact-mail:hover { text-decoration-color: var(--sun); }
 
   @media (max-width: 900px) {
-    .hero-top { grid-template-columns: 1fr; }
+    .hero-h1 .hl { display: inline; white-space: normal; overflow: visible; }
+    .hero-h1 .hl > span { display: inline; }
     .about { grid-template-columns: 1fr; gap: 3rem; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
     .stats div:first-child { grid-column: 1 / -1; }
-    .stats div:first-child dd { font-size: 2.4rem; }
+    .stats div:first-child dd { font-size: 3.4rem; }
     .vgrid-mixed { grid-template-columns: 1fr; }
   }
 </style>

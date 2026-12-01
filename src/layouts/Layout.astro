@@ -31,19 +31,45 @@ const ogImage = new URL(image, 'https://kannisshk.pages.dev').href;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap"
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317183a'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23ffc531'%3EKV%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d22'/%3E%3Cpath d='M16 4.5 26 10.2v11.6L16 27.5 6 21.8V10.2z' fill='%23ffc531'/%3E%3Cpath d='M16 16 6 10.2M16 16l10-5.8M16 16v11.5' fill='none' stroke='%2317183a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <ClientRouter />
+    <!-- Effects chalu hain ya nahi, ye page dikhne se PEHLE tay hota hai (taaki jhatka na lage).
+         Pehli baar aane pe loader. JS na chale to 4 sec baad sab apne aap dikh jaata hai. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        function arm() {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('fx-on');
+        }
+        arm();
+        try {
+          if (d.classList.contains('fx-on') && !sessionStorage.getItem('kv-seen')) d.classList.add('loading');
+        } catch (e) {}
+        document.addEventListener('astro:after-swap', arm);
+        setTimeout(function () { d.classList.remove('loading'); d.classList.add('ready'); }, 4000);
+      })();
+    </script>
   </head>
   <body>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <div id="prog" aria-hidden="true"></div>
+    <div id="loader" aria-hidden="true">
+      <div class="loader-in">
+        <span class="loader-name">Kanishk Verma, creative technologist</span>
+        <span id="loader-n">000</span>
+        <span class="loader-line"><span id="loader-bar"></span></span>
+      </div>
+    </div>
     <Header />
     <slot />
 
     <footer class="site-foot">
+      <p class="foot-word" data-prox aria-hidden="true">Kanishk Verma</p>
       <div class="wrap foot-in">
         <span>Kanishk Verma, Delhi NCR</span>
         <span class="foot-links">
@@ -53,12 +79,17 @@ const ogImage = new URL(image, 'https://kannisshk.pages.dev').href;
         </span>
       </div>
     </footer>
+    <div id="cur" aria-hidden="true"><span id="cur-label"></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/fx.ts';
+    </script>
   </body>
 </html>
 
 <style>
   .site-foot {
-    background: var(--night);
+    overflow: hidden;
     border-top: 1px solid var(--line);
     color: var(--night-dim);
     font-size: 0.95rem;

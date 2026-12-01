@@ -13,7 +13,7 @@ const links = [
 
 <header class="site-head">
   <nav class="wrap nav">
-    <a href="/" class="brand">Kanishk Verma</a>
+    <a href="/" class="brand" aria-label="Kanishk Verma, home"><svg class="cube" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3 27.3 9.5v13L16 29 4.7 22.5v-13z" fill="#ffc531"/><path d="M16 16 4.7 9.5M16 16l11.3-6.5M16 16v13" fill="none" stroke="#17183a" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-tx">Kanishk Verma</span></a>
     <ul class="links">
       {links.map((l) => (
         <li><a href={l.href}>{l.label}</a></li>
@@ -35,9 +35,9 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(12, 13, 34, 0.82);
+    background: rgba(12, 13, 34, 0.6);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(16px) saturate(1.4);
     color: var(--night-ink);
   }
   .nav {
@@ -46,7 +46,14 @@ const links = [
     gap: 2rem;
     height: 4rem;
   }
-  .brand { font-weight: 750; font-size: 1.15rem; letter-spacing: -0.02em; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-weight: 780; font-size: 1.15rem; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .brand :global(.cube) { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .brand:hover :global(.cube) { transform: rotate(240deg) scale(1.1); }
+  .brand-tx { display: inline-block; min-width: 7.4em; }
   .links {
     display: flex;
     gap: 1.6rem;
@@ -54,8 +61,14 @@ const links = [
     padding: 0;
     list-style: none;
   }
-  .links a { color: var(--night-dim); font-weight: 500; }
+  .links a { position: relative; display: inline-block; padding-block: 0.3rem; color: var(--night-dim); font-weight: 500; transition: color .2s ease; }
+  .links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--sun); transform: scaleX(0); transform-origin: right;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
   .links a:hover { color: var(--night-ink); }
+  .links a:hover::after { transform: scaleX(1); transform-origin: left; }
   .head-btn { padding: 0.6rem 1.05rem; font-size: 0.95rem; }
   .ig {
     display: inline-flex;

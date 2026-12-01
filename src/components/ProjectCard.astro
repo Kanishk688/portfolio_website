@@ -24,7 +24,7 @@ const peek = size.includes('is-feature') && others.length >= 6
   : [];
 ---
 
-<a class:list={['proj-card', size]} href={`/work/${p.id}/`} aria-label={`${title}: ${verb.toLowerCase()} all ${n} ${unit}`}>
+<a class:list={['proj-card', size]} href={`/work/${p.id}/`} data-kind={p.data.medium} aria-label={`${title}: ${verb.toLowerCase()} all ${n} ${unit}`}>
   <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>
   <div class="cap">
     <h3 class="h-card">{title}</h3>

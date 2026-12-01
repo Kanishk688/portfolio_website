@@ -34,10 +34,13 @@
   --r-lg: 14px;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--night); }
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: clip; }
 
 body {
-  background: var(--ground);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font);
   font-optical-sizing: auto;
@@ -60,23 +63,21 @@ img, video { display: block; max-width: 100%; }
 .wrap { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
 
 /* ---------- type ---------- */
-.h-hero {
-  font-weight: 750;
-  font-size: clamp(2.6rem, 6vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+/* Bade headings: Bricolage ko patla-lamba (wdth 75) aur bhaari karke, poster jaisa.
+   Reels ke title cards ki tarah. Cursor paas aaye to akshar phail jaate hain (.ch). */
+.h-hero, .h-section {
+  font-weight: 800;
+  font-variation-settings: "wdth" 75;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.h-section {
-  font-weight: 720;
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-}
+.h-hero { font-size: clamp(2.7rem, 6.9vw, 6.6rem); line-height: 0.9; }
+.h-section { font-size: clamp(2.3rem, 5.6vw, 5rem); line-height: 0.92; }
 .h-card {
-  font-weight: 650;
-  font-size: 1.125rem;
-  line-height: 1.2;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 .lede {
@@ -103,13 +104,26 @@ img, video { display: block; max-width: 100%; }
   border: 2px solid var(--sun);
   transition: transform .15s ease, background .15s ease;
 }
-.btn:hover { transform: translateY(-1px); background: #ffd25c; }
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+/* hover pe rang ka gola wahin se phailta hai jahan se cursor andar aaya */
+.btn::before {
+  content: "";
+  position: absolute; left: var(--bx, 50%); top: var(--by, 50%); z-index: -1;
+  width: 0; height: 0; border-radius: 50%;
+  translate: -50% -50%;
+  background: #fff;
+  transition: width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1);
+}
+.btn:hover::before { width: 32rem; height: 32rem; }
+.btn:active { scale: .96; }
 .btn-line {
   background: transparent;
   color: inherit;
-  border-color: currentColor;
+  border-color: rgba(255,255,255,.55);
+  transition: color .25s ease, border-color .25s ease;
 }
-.btn-line:hover { background: rgba(127,127,160,.12); }
+.btn-line::before { background: var(--sun); }
+.btn-line:hover { color: var(--sun-ink); border-color: var(--sun); }
 
 /* ---------- section head ---------- */
 .sec-head {
@@ -123,10 +137,7 @@ img, video { display: block; max-width: 100%; }
 .sec-head p { margin: 0.6rem 0 0; max-width: 60ch; }
 
 /* ---------- dark zone ---------- */
-.night {
-  background-color: var(--night);
-  color: var(--night-ink);
-}
+.night { color: var(--night-ink); }
 .night .lede, .night .muted { color: var(--night-dim); }
 .night .meta { color: #8689b3; }
 
@@ -280,4 +291,195 @@ img, video { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ============================================================
+   FX LAYER — src/scripts/fx.ts ke saath kaam karta hai.
+   html.fx-on  = effects chalu (reduced-motion walon ke liye nahi lagta)
+   html.ready  = loader khatam, hero andar aa sakta hai
+   ============================================================ */
+
+/* cursor ke peeche behti ink: sab ke PEECHE, cards ke beech se dikhti hai */
+#ink {
+  position: fixed; inset: 0; z-index: -1;
+  width: 100vw; height: 100vh; height: 100lvh;
+  pointer-events: none;
+  opacity: .9;
+}
+html:not(.fx-on) #ink { display: none; }
+
+/* film grain, sabse upar, bahut halka */
+.grain {
+  position: fixed; inset: 0; z-index: 90;
+  pointer-events: none;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* upar scroll ki line */
+#prog {
+  position: fixed; left: 0; top: 0; z-index: 80;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--sun), #ff4f9a 55%, #7a5cff);
+  transform: scaleX(0); transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- custom cursor ---------- */
+#cur { display: none; }
+html.fx-cursor #cur {
+  position: fixed; left: 0; top: 0; z-index: 95;
+  display: grid; place-items: center;
+  width: 0.9rem; height: 0.9rem;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--sun-ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1),
+    background-color .25s ease, opacity .25s ease, box-shadow .25s ease;
+}
+html.fx-cursor #cur.on { opacity: 1; }
+#cur-label {
+  font-weight: 800; font-size: 0.95rem; letter-spacing: 0.01em; text-transform: uppercase;
+  font-variation-settings: "wdth" 80;
+  opacity: 0; scale: .5;
+  transition: opacity .2s ease, scale .35s cubic-bezier(.2,.8,.2,1);
+}
+html.fx-cursor #cur[data-state="link"] {
+  width: 3.4rem; height: 3.4rem;
+  background: rgba(255,197,49,.14);
+  box-shadow: inset 0 0 0 2px var(--sun);
+}
+html.fx-cursor #cur[data-state="label"] {
+  width: 5.6rem; height: 5.6rem;
+  box-shadow: 0 12px 40px rgba(255,197,49,.35);
+}
+#cur[data-state="label"] #cur-label { opacity: 1; scale: 1; }
+html.fx-cursor #cur.down { scale: .82; }
+html.fx-cursor :is(.vcard, .reel, .proj-card, .plate-btn, .exp-pics) { cursor: none; }
+
+/* ---------- loader ---------- */
+#loader { display: none; }
+html.loading #loader {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: var(--night);
+  color: var(--night-ink);
+}
+.loader-in { display: grid; justify-items: center; gap: 0.6rem; }
+.loader-name { color: var(--sun); font-weight: 600; }
+#loader-n {
+  font-weight: 800; font-variation-settings: "wdth" 75;
+  font-size: clamp(6rem, 22vw, 16rem); line-height: .85; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.loader-line { width: min(22rem, 60vw); height: 3px; background: rgba(255,255,255,.14); overflow: hidden; }
+#loader-bar { display: block; height: 100%; background: var(--sun); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- hero ka aana ---------- */
+html.fx-on .hero-h1 .hl > span { translate: 0 108%; }
+html.fx-on .hello, html.fx-on .hero-side, html.fx-on .stage, html.fx-on .stage-hint { opacity: 0; translate: 0 1.5rem; }
+html.fx-on.ready .hero-h1 .hl > span { translate: none; transition: translate 1.1s cubic-bezier(.16,1,.3,1); }
+html.fx-on.ready .hero-h1 .hl:nth-child(2) > span { transition-delay: .09s; }
+html.fx-on.ready .hero-h1 .hl:nth-child(3) > span { transition-delay: .18s; }
+html.fx-on.ready :is(.hello, .hero-side, .stage, .stage-hint) {
+  opacity: 1; translate: none;
+  transition: opacity .9s ease .35s, translate 1.1s cubic-bezier(.16,1,.3,1) .35s;
+}
+html.fx-on.ready .hello { transition-delay: 0s; }
+html.fx-on.ready .stage { transition-delay: .5s; }
+
+/* ---------- akshar jo cursor ke paas phailte hain ---------- */
+.wd { display: inline-block; white-space: nowrap; }
+.ch {
+  display: inline-block;
+  font-variation-settings: "wdth" calc(75 + 25 * var(--t, 0));
+  color: color-mix(in oklab, var(--sun) calc(var(--t, 0) * 100%), currentColor);
+}
+.contact-mail .ch { font-variation-settings: "wdth" calc(100 - 25 * var(--t, 0)); color: color-mix(in oklab, #fff calc(var(--t, 0) * 100%), currentColor); }
+
+/* ---------- screen pe aate hi ubharna ---------- */
+html.fx-on .rv {
+  opacity: 0; translate: 0 3rem;
+  transition: opacity .9s ease var(--d, 0s), translate 1.1s cubic-bezier(.16,1,.3,1) var(--d, 0s), box-shadow .3s ease;
+}
+html.fx-on .rv.in { opacity: 1; translate: none; }
+/* headings: shabd neeche se nikalte hain */
+.w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; }
+.w > span { display: inline-block; }
+html.fx-on [data-split].rv { opacity: 1; translate: none; }
+html.fx-on [data-split].rv .w > span { translate: 0 110%; }
+html.fx-on [data-split].rv.in .w > span {
+  translate: none;
+  transition: translate 1s cubic-bezier(.16,1,.3,1) calc(var(--i) * 55ms);
+}
+
+/* ---------- tilt cards: JS ghumata hai, yahan sirf chamak ---------- */
+html.fx-on :is(.proj-card, .vframe, .exp, .plate-btn) { transition: box-shadow .3s ease; will-change: transform; }
+html.fx-on :is(.proj-card, .vframe, .exp, .plate-btn):hover { transform: none; }
+.glare {
+  position: absolute; inset: 0; z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.34), rgba(255,255,255,.08) 28%, transparent 55%);
+  mix-blend-mode: soft-light;
+  transition: opacity .35s ease;
+}
+.is-tilt > .glare { opacity: 1; }
+html.fx-on .btn, html.fx-on .ig, html.fx-on .back { transition: color .25s ease, border-color .25s ease, box-shadow .15s ease; }
+html.fx-on .btn:hover { transform: none; }
+
+/* ---------- marquee: scroll ki raftaar se chalti patti ---------- */
+.mq {
+  overflow: clip;
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  border-block: 1px solid var(--line);
+  rotate: -1.2deg;
+  margin-inline: -1rem;
+  background: rgba(12,13,34,.55);
+}
+.mq + .sec, .mq + .contact { border-top: 0 !important; }
+.mq-track { display: flex; width: max-content; will-change: transform; }
+.mq-set { display: flex; align-items: center; flex: none; }
+.mq-set span {
+  font-weight: 800; font-variation-settings: "wdth" 75; text-transform: uppercase;
+  font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.01em;
+  white-space: nowrap;
+  /* khokhle akshar: andar ka rang = page ka rang, taaki akshar ke andar ki lakeerein chhup jaayein */
+  color: var(--night);
+  -webkit-text-stroke: 3px rgba(242,243,252,.6);
+  paint-order: stroke fill;
+}
+.mq-set .mq-fill { color: var(--sun); -webkit-text-stroke: 0; }
+.mq-set i {
+  flex: none; width: clamp(0.9rem, 1.6vw, 1.4rem); aspect-ratio: 1;
+  margin-inline: clamp(1.2rem, 3vw, 2.6rem);
+  background: #ff4f9a; rotate: 45deg;
+}
+
+/* ---------- footer ka bada naam ---------- */
+.foot-word {
+  margin: 0;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 0;
+  font-weight: 800; font-variation-settings: "wdth" 75; text-transform: uppercase;
+  font-size: clamp(3rem, 16.2vw, 20rem); line-height: .8; letter-spacing: -0.02em;
+  white-space: nowrap; text-align: center;
+  color: var(--night);
+  -webkit-text-stroke: 3px rgba(242,243,252,.32);
+  paint-order: stroke fill;
+  user-select: none;
+}
+.foot-word .ch { color: color-mix(in oklab, var(--sun) calc(var(--t, 0) * 100%), var(--night)); }
+
+@media (max-width: 900px) {
+  .mq { rotate: -2deg; }
+  .mq-set span { -webkit-text-stroke-width: 2px; }
+  /* phone pe headline apne aap lines me tootti hai, isliye poori ek saath ubharti hai */
+  .hero-h1 .hl > span { display: inline; }
+  html.fx-on .hero-h1 .hl > span, html.fx-on.ready .hero-h1 .hl > span { translate: none; transition: none; }
+  html.fx-on .hero-h1 { opacity: 0; translate: 0 1.5rem; }
+  html.fx-on.ready .hero-h1 { opacity: 1; translate: none; transition: opacity .9s ease .1s, translate 1.1s cubic-bezier(.16,1,.3,1) .1s; }
 }
