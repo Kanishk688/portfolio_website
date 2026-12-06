@@ -19,7 +19,8 @@ const books = all.filter((p) => p.data.medium === 'illustration').sort(newest);
 const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
 
 const explainers = videos.filter((v) => v.group === 'explainer');
-const otherMotion = videos.filter((v) => v.group !== 'explainer');
+const otherMotion = videos.filter((v) => v.group === 'chapter');
+const ads = videos.filter((v) => v.group === 'ad');
 
 // Kitni images / pages — "Rejected attempts" ko chhod ke
 const count = (list: typeof all) => list.reduce((n, p) =>
@@ -59,12 +60,12 @@ const comicSizes = sizes(comics.length);
       </h1>
       <div class="hero-side">
         <p class="lede">
-          An agent pipeline that turns textbook manuscripts into print-ready art, and 3D video
-          rendered entirely in code with Three.js, Blender and HyperFrames.
+          An agent pipeline that turns textbook manuscripts into print-ready art, 3D video
+          rendered entirely in code, and brand films built from a shop&#8217;s own product photos.
         </p>
         <div class="hero-cta">
           <a class="btn" href="#videos">Watch the videos</a>
-          <a class="btn btn-line" href="#illustration">See the books</a>
+          <a class="btn btn-line" href="#ads">See the ads</a>
         </div>
       </div>
     </div>
@@ -76,6 +77,7 @@ const comicSizes = sizes(comics.length);
         <div><dt>illustrated comics</dt><dd>25+</dd></div>
         <div><dt>hours of voiced stories</dt><dd>30+</dd></div>
         <div><dt>views on best reel</dt><dd>1M+</dd></div>
+        <div><dt>cost per finished ad</dt><dd>&#8377;837</dd></div>
       </dl>
     </div>
   </section>
@@ -85,7 +87,7 @@ const comicSizes = sizes(comics.length);
     <div class="mq-track">
       {[0, 1].map(() => (
         <span class="mq-set">
-          <span>3D explainers</span><i></i><span class="mq-fill">Textbook illustration</span><i></i><span>Comics</span><i></i><span class="mq-fill">Video rendered in code</span><i></i><span>AI pipelines</span><i></i>
+          <span>3D explainers</span><i></i><span class="mq-fill">Textbook illustration</span><i></i><span>Comics</span><i></i><span class="mq-fill">Brand films</span><i></i><span>Video rendered in code</span><i></i><span class="mq-fill">AI pipelines</span><i></i>
         </span>
       ))}
     </div>
@@ -109,6 +111,41 @@ const comicSizes = sizes(comics.length);
       <h3 class="sub-head">Textbook chapter video</h3>
       <div class="vgrid vgrid-mixed">
         {otherMotion.map((v) => <VideoCard v={v} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== ADS ====================== -->
+  <section id="ads" class="sec glow-ads">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="h-section">Brand films</h2>
+          <p class="muted">
+            {ads.length} ads for the Delhi menswear label <a class="inline-link" href="https://hallstatt.co.in" target="_blank" rel="noopener">Hallstatt</a>, built from the product
+            photographs already on their website. No studio, no model, no shoot day. Twelve of
+            their garments across the four. Tap any film to watch it with sound.
+          </p>
+        </div>
+      </div>
+      <div class="vgrid">
+        {ads.map((v) => <VideoCard v={v} />)}
+      </div>
+
+      <p class="ad-note">
+        The explainers above are rendered in code because an explainer has to be exact. An ad
+        has the opposite job: it has to look photographed. So these are built with image and
+        video models instead &mdash; same rule either way, pick what the job needs and know
+        what it costs. One finished ad works out to about <strong>&#8377;837</strong> of model
+        credits and roughly 45 minutes of machine time.
+      </p>
+      <p class="ad-note">
+        Nobody asked for these. I made them as a pitch, and wrote up every step, every product
+        and every rupee so the arithmetic can be checked.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="https://kanishk688.github.io/hallstatt-ads/" target="_blank" rel="noopener">Read the full breakdown</a>
+        <a class="btn btn-line" href="https://github.com/Kanishk688/hallstatt-ads" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
     </div>
   </section>
@@ -258,6 +295,13 @@ const comicSizes = sizes(comics.length);
   .glow-videos { background-image: radial-gradient(48rem 30rem at 92% 0%, rgba(40, 200, 220, 0.10), transparent 60%); }
   .glow-books  { background-image: radial-gradient(50rem 32rem at 0% 0%, rgba(255, 150, 60, 0.13), transparent 62%); }
   .glow-comics { background-image: radial-gradient(46rem 30rem at 100% 8%, rgba(236, 72, 153, 0.13), transparent 62%); }
+  .glow-ads    { background-image: radial-gradient(48rem 30rem at 8% 0%, rgba(180, 82, 44, 0.15), transparent 60%); }
+
+  /* ads ke neeche do lines — kyun code nahi, aur kitna kharcha */
+  .ad-note { max-width: 62ch; margin: 2.25rem 0 0; color: var(--night-dim); line-height: 1.65; }
+  .ad-note + .ad-note { margin-top: 0.9rem; }
+  .ad-note strong { color: var(--sun); font-weight: 700; }
+  .ad-note + .hero-cta { margin-top: 1.6rem; }
 
   .vgrid {
     display: grid;

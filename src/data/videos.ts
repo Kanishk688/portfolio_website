@@ -3,7 +3,7 @@
 // Nayi video add karni ho to:
 //   1. public/video/<id>.mp4      (720p web copy)
 //   2. public/video/<id>.webp     (poster — ek achha frame)
-//   3. public/video/<id>-loop.mp4 (6 sec ka bina-awaaz preview, hover pe chalta hai)
+//   3. public/video/<id>-hero.mp4 (6 sec ka bina-awaaz preview, hover pe chalta hai)
 //   4. neeche list me ek entry. Bas.
 //
 // group = home page pe kis hisse me dikhegi.
@@ -16,7 +16,8 @@ export type Video = {
   made: string;           // kab bani, e.g. "Nov 2026"
   length: string;         // "1:24"
   tools: string[];
-  group: 'explainer' | 'chapter';
+  group: 'explainer' | 'chapter' | 'ad';
+  brand?: string;         // kiske liye bani — sirf ads ke liye
   wide?: boolean;         // 16:9 video (baaki sab 9:16 reels hain)
   link?: string;          // Instagram post, agar post hui ho
 };
@@ -159,6 +160,53 @@ export const videos: Video[] = [
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
     link: 'https://www.instagram.com/reel/DfAnz19IrWT/',
+  },
+
+  // ---- Hallstatt ke liye banayi gayi ads ----
+  // Inka pura hisaab-kitab: https://kanishk688.github.io/hallstatt-ads/
+  {
+    id: 'sixplaces',
+    title: 'One shirt, six places',
+    summary:
+      'One garment carried through a bright room, a studio, a rooftop at sunset, an office and a courtyard, ending on the price. Built from the single product photograph on the brand’s own website.',
+    made: 'Dec 2026',
+    length: '0:19',
+    tools: ['Nano Banana Pro', 'Veo 3.1', 'ElevenLabs Music', 'RIFE', 'Remotion'],
+    group: 'ad',
+    brand: 'Hallstatt',
+  },
+  {
+    id: 'findshirt',
+    title: 'Finding the shirt',
+    summary:
+      'A small story instead of a product shot: a man walks a whitewashed street in a vest, finds the shirt hanging on a door, puts it on and carries on.',
+    made: 'Dec 2026',
+    length: '0:16',
+    tools: ['Nano Banana Pro', 'Veo 3.1', 'ElevenLabs Music', 'RIFE', 'Remotion'],
+    group: 'ad',
+    brand: 'Hallstatt',
+  },
+  {
+    id: 'lookbook',
+    title: 'Colour lookbook',
+    summary:
+      'Five garments against bright studio panels, cut with close-ups of the cloth itself. One ad doing the work of five product pages.',
+    made: 'Dec 2026',
+    length: '0:10',
+    tools: ['Nano Banana Pro', 'Veo 3.1', 'ElevenLabs Music', 'RIFE', 'Remotion'],
+    group: 'ad',
+    brand: 'Hallstatt',
+  },
+  {
+    id: 'fiveworlds',
+    title: 'One walk, five worlds',
+    summary:
+      'You only ever see his feet and the ground. Both change five times — water, stone, sand, concrete — and so does the shirt, with the name and price set over each.',
+    made: 'Dec 2026',
+    length: '0:13',
+    tools: ['Nano Banana Pro', 'Veo 3.1', 'ElevenLabs Music', 'RIFE', 'Remotion'],
+    group: 'ad',
+    brand: 'Hallstatt',
   },
 
   // ---- textbook chapter video ----
