@@ -64,8 +64,8 @@ const comicSizes = sizes(comics.length);
           rendered entirely in code, and brand films built from a shop&#8217;s own product photos.
         </p>
         <div class="hero-cta">
-          <a class="btn" href="#videos">Watch the videos</a>
-          <a class="btn btn-line" href="#ads">See the ads</a>
+          <a class="btn" href="#ads">See the ads</a>
+          <a class="btn btn-line" href="#videos">Watch the explainers</a>
         </div>
       </div>
     </div>
@@ -83,6 +83,46 @@ const comicSizes = sizes(comics.length);
   </section>
 
 
+  <!-- ====================== WHAT IS HERE ======================
+       Chaar tarah ka kaam hai, aur pehle visitor ko scroll karke dhoondhna
+       padta tha. Ye patti shuru me hi poora naksha de deti hai. -->
+  <section class="sec index-sec" aria-label="What is on this page">
+    <div class="wrap">
+      <p class="index-lead">Four kinds of work. Jump to any of them.</p>
+      <div class="index-grid">
+        <a class="ix" href="#ads">
+          <span class="ix-thumb"><img src="/video/fiveworlds.webp" alt="" loading="lazy" /></span>
+          <span class="ix-body">
+            <strong>Brand films</strong>
+            <span class="ix-meta">{ads.length} ads &middot; made for Hallstatt</span>
+          </span>
+          <span class="ix-new">New</span>
+        </a>
+        <a class="ix" href="#videos">
+          <span class="ix-thumb"><img src="/wall/agni5.webp" alt="" loading="lazy" /></span>
+          <span class="ix-body">
+            <strong>3D explainers</strong>
+            <span class="ix-meta">{explainers.length} reels &middot; 1M+ on the best one</span>
+          </span>
+        </a>
+        <a class="ix" href="#illustration">
+          <span class="ix-thumb"><img src={books[0].data.cover} alt="" loading="lazy" /></span>
+          <span class="ix-body">
+            <strong>Textbook illustration</strong>
+            <span class="ix-meta">{books.length} books here &middot; 1,500+ made</span>
+          </span>
+        </a>
+        <a class="ix" href="#comics">
+          <span class="ix-thumb"><img src={comics[0].data.cover} alt="" loading="lazy" /></span>
+          <span class="ix-body">
+            <strong>Comics</strong>
+            <span class="ix-meta">{comics.length} comics here &middot; {comicPages} pages</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <div class="mq" aria-hidden="true">
     <div class="mq-track">
       {[0, 1].map(() => (
@@ -92,6 +132,47 @@ const comicSizes = sizes(comics.length);
       ))}
     </div>
   </div>
+
+  <!-- ====================== ADS ====================== -->
+  <section id="ads" class="sec glow-ads">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="h-section">Brand films</h2>
+          <p class="muted">
+            {ads.length} ads for the Delhi menswear label <a class="inline-link" href="https://hallstatt.co.in" target="_blank" rel="noopener">Hallstatt</a>, built from the product
+            photographs already on their website. No studio, no model, no shoot day. Twelve of
+            their garments across the four. Tap any film to watch it with sound.
+          </p>
+        </div>
+      </div>
+      <div class="vgrid">
+        {ads.map((v) => <VideoCard v={v} />)}
+      </div>
+
+      <dl class="ad-facts">
+        <div><dt>cost per finished ad</dt><dd>&#8377;837</dd></div>
+        <div><dt>machine time per ad</dt><dd>~45 min</dd></div>
+        <div><dt>their garments used</dt><dd>12</dd></div>
+        <div><dt>shoot days</dt><dd>0</dd></div>
+      </dl>
+
+      <p class="ad-note">
+        Nobody asked for these. I made them as a pitch, then wrote up every step, every
+        product and every rupee so the arithmetic can be checked.
+      </p>
+      <p class="ad-note">
+        The explainers further down are rendered in code, because an explainer has to be
+        exact. An ad has the opposite job: it has to look photographed, so these are built
+        with image and video models instead. Same rule either way &mdash; pick what the job
+        needs, and know what it costs.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="https://kanishk688.github.io/hallstatt-ads/" target="_blank" rel="noopener">Read the full breakdown</a>
+        <a class="btn btn-line" href="https://github.com/Kanishk688/hallstatt-ads" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ====================== VIDEOS ====================== -->
   <section id="videos" class="night sec glow-videos">
@@ -115,41 +196,6 @@ const comicSizes = sizes(comics.length);
     </div>
   </section>
 
-  <!-- ====================== ADS ====================== -->
-  <section id="ads" class="sec glow-ads">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="h-section">Brand films</h2>
-          <p class="muted">
-            {ads.length} ads for the Delhi menswear label <a class="inline-link" href="https://hallstatt.co.in" target="_blank" rel="noopener">Hallstatt</a>, built from the product
-            photographs already on their website. No studio, no model, no shoot day. Twelve of
-            their garments across the four. Tap any film to watch it with sound.
-          </p>
-        </div>
-      </div>
-      <div class="vgrid">
-        {ads.map((v) => <VideoCard v={v} />)}
-      </div>
-
-      <p class="ad-note">
-        The explainers above are rendered in code because an explainer has to be exact. An ad
-        has the opposite job: it has to look photographed. So these are built with image and
-        video models instead &mdash; same rule either way, pick what the job needs and know
-        what it costs. One finished ad works out to about <strong>&#8377;837</strong> of model
-        credits and roughly 45 minutes of machine time.
-      </p>
-      <p class="ad-note">
-        Nobody asked for these. I made them as a pitch, and wrote up every step, every product
-        and every rupee so the arithmetic can be checked.
-      </p>
-      <div class="hero-cta">
-        <a class="btn" href="https://kanishk688.github.io/hallstatt-ads/" target="_blank" rel="noopener">Read the full breakdown</a>
-        <a class="btn btn-line" href="https://github.com/Kanishk688/hallstatt-ads" target="_blank" rel="noopener">Source on GitHub</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ====================== BOOKS ====================== -->
   <section id="illustration" class="sec glow-books">
     <div class="wrap">
@@ -157,7 +203,7 @@ const comicSizes = sizes(comics.length);
         <div>
           <h2 class="h-section">Textbook illustration</h2>
           <p class="muted">
-            {books.length} books and {bookImages} illustrations, made with my AI pipeline at Possibility Edutech (Jaipuria Group) and printed for 60+ schools. Tap a book to see every illustration.
+            Made with my AI pipeline at Possibility Edutech (Jaipuria Group) and printed for 60+ schools. {books.length} of the books are shown here, with {bookImages} illustrations between them. Tap a book to see every illustration in it.
           </p>
         </div>
       </div>
@@ -174,7 +220,7 @@ const comicSizes = sizes(comics.length);
         <div>
           <h2 class="h-section">Comics</h2>
           <p class="muted">
-            {comics.length} comics and {comicPages} pages, made at Wippi in 2025, before AI could keep a character the same across pages. Tap a comic to read it.
+            Made at Wippi in 2025, before AI could keep a character the same across pages. {comics.length} of them are shown here, {comicPages} pages in all. Tap a comic to read it.
           </p>
         </div>
       </div>
@@ -297,11 +343,82 @@ const comicSizes = sizes(comics.length);
   .glow-comics { background-image: radial-gradient(46rem 30rem at 100% 8%, rgba(236, 72, 153, 0.13), transparent 62%); }
   .glow-ads    { background-image: radial-gradient(48rem 30rem at 8% 0%, rgba(180, 82, 44, 0.15), transparent 60%); }
 
-  /* ads ke neeche do lines — kyun code nahi, aur kitna kharcha */
-  .ad-note { max-width: 62ch; margin: 2.25rem 0 0; color: var(--night-dim); line-height: 1.65; }
-  .ad-note + .ad-note { margin-top: 0.9rem; }
+  /* ads ke neeche: pehle numbers (jo nazar me aa jaate hain), phir do lines */
+  .ad-note { max-width: 62ch; margin: 1rem 0 0; color: var(--night-dim); line-height: 1.65; }
   .ad-note strong { color: var(--sun); font-weight: 700; }
-  .ad-note + .hero-cta { margin-top: 1.6rem; }
+  .ad-note + .hero-cta { margin-top: 1.8rem; }
+
+  .ad-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1px;
+    margin: 2.5rem 0 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .ad-facts > div { background: var(--raised); padding: 1.1rem 1.25rem; }
+  .ad-facts dt { font-size: 0.8rem; color: var(--night-dim); }
+  .ad-facts dd {
+    margin: 0.3rem 0 0;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- page ka naksha, hero ke theek baad ---------- */
+  .index-sec { padding-block: clamp(2.25rem, 4vw, 3rem); }
+  .index-lead { margin: 0 0 1.1rem; color: var(--night-dim); font-size: 0.95rem; }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.85rem;
+  }
+  .ix {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0.9rem 0.7rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    text-decoration: none;
+    color: inherit;
+    background: var(--raised);
+    transition: transform .22s cubic-bezier(.2,.7,.2,1), border-color .22s ease, box-shadow .22s ease;
+  }
+  .ix:hover, .ix:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--sun);
+    box-shadow: 0 12px 26px rgba(0,0,0,.28);
+  }
+  .ix-thumb {
+    flex: 0 0 3.25rem;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--night-2);
+  }
+  .ix-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ix-body { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .ix-body strong { font-weight: 650; font-size: 1rem; letter-spacing: -0.01em; }
+  .ix-meta { font-size: 0.82rem; color: var(--night-dim); }
+  .ix-new {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.6rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--sun-ink);
+    font-size: 0.66rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 
   .vgrid {
     display: grid;
