@@ -2,9 +2,10 @@
 // VIDEO PLAYER — ek popup jo kisi bhi .vcard pe click karne se khulta hai.
 // Awaaz ke saath chalta hai, ← → se agli/pichhli video, Esc se band.
 // Link share karna ho to: kannisshk.pages.dev/#watch-agni5
-import { videos } from '../data/videos';
-const data = videos.map(({ id, title, original, summary, made, length, tools, wide, link }) => ({
-  id, title, original, summary, made, length, tools, wide, link,
+import { videos, VIEWS_ON } from '../data/videos';
+const data = videos.map(({ id, title, original, summary, made, length, tools, wide, link, views, credit }) => ({
+  id, title, original, summary, made, length, tools, wide, link, credit,
+  views: views?.toLocaleString('en-US'),
 }));
 ---
 
@@ -24,7 +25,9 @@ const data = videos.map(({ id, title, original, summary, made, length, tools, wi
         <div><dt>Made</dt><dd id="vp-made"></dd></div>
         <div><dt>Length</dt><dd id="vp-len"></dd></div>
         <div><dt>Built with</dt><dd id="vp-tools"></dd></div>
+        <div id="vp-views-row"><dt>Views</dt><dd><span id="vp-views"></span> <span class="vp-on">on Instagram, {VIEWS_ON}</span></dd></div>
       </dl>
+      <p id="vp-credit" class="vp-credit"></p>
       <a id="vp-link" class="vp-ig" target="_blank" rel="noopener">See it on Instagram</a>
       <div class="vp-nav">
         <button type="button" class="btn btn-line" id="vp-prev">Previous</button>
@@ -37,7 +40,7 @@ const data = videos.map(({ id, title, original, summary, made, length, tools, wi
 <script type="application/json" id="vp-data" set:html={JSON.stringify(data)} />
 
 <script>
-  type V = { id: string; title: string; original?: string; summary: string; made: string; length: string; tools: string[]; wide?: boolean; link?: string };
+  type V = { id: string; title: string; original?: string; summary: string; made: string; length: string; tools: string[]; wide?: boolean; link?: string; views?: string; credit?: string };
 
   function setupVideos() {
     const dlg = document.getElementById('vplayer') as HTMLDialogElement | null;
@@ -51,6 +54,8 @@ const data = videos.map(({ id, title, original, summary, made, length, tools, wi
     // Is page pe jo cards dikh rahe hain, unhi ke order me agla/pichhla.
     const order = [...new Set([...document.querySelectorAll<HTMLElement>('.vcard')].map((c) => c.dataset.vid!))];
     let cur = 0;
+    // Campaign page pe ek hi film hai: wahan agla/pichhla ka matlab nahi
+    dlg.querySelector<HTMLElement>('.vp-nav')!.style.display = order.length > 1 ? '' : 'none';
 
     // ---- SEEKING FIX ----
     // Cloudflare Pages "Range" request support nahi karta (hamesha poori file
@@ -105,6 +110,9 @@ const data = videos.map(({ id, title, original, summary, made, length, tools, wi
       $('vp-made').textContent = v.made;
       $('vp-len').textContent = v.length;
       $('vp-tools').textContent = v.tools.join(', ');
+      $('vp-views').textContent = v.views ?? '';
+      $('vp-views-row').style.display = v.views ? '' : 'none';
+      $('vp-credit').textContent = v.credit ?? '';
       const ig = $('vp-link') as HTMLAnchorElement;
       if (v.link) { ig.href = v.link; ig.style.display = ''; } else { ig.style.display = 'none'; }
       history.replaceState(null, '', `#watch-${v.id}`);
@@ -219,6 +227,9 @@ const data = videos.map(({ id, title, original, summary, made, length, tools, wi
   .vp-facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
   .vp-facts dt { color: var(--night-dim); }
   .vp-facts dd { margin: 0; }
+  .vp-on { color: var(--night-dim); font-size: 0.88rem; }
+  .vp-credit { margin: 1rem 0 0; color: var(--night-dim); font-size: 0.88rem; max-width: 46ch; }
+  .vp-credit:empty { display: none; }
   .vp-ig { margin-top: 1.25rem; color: var(--sun); text-decoration: underline; text-underline-offset: 3px; align-self: start; }
   .vp-nav { display: flex; gap: 0.75rem; margin-top: auto; padding-top: 2rem; }
 

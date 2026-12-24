@@ -60,7 +60,7 @@ tags: ["Comic", "Character Design", "3 Volumes"]
 date: 2025-11-17
 featured: false
 company: "Wippi — Gen Alpha Kids First Media Tech"
-role: "AI & IoT Generalist"
+role: "Software Developer"
 tools: ["Midjourney-era image models", "Photoshop", "ElevenLabs", "InDesign"]
 eraNote: "In 2025 the image models had no reliable way to hold a character across separate generations — every panel was a fresh roll of the dice. Consistency came from a reference sheet, a large pile of rejected images and hand-picking, not from the model. Generated text was not printable either, so every speech bubble and caption bar was typeset over the art afterwards. The character-reference and style-lock features that make this straightforward today did not exist yet."
 externalUrl: "https://drive.google.com/drive/folders/1hLxbObnLaMr_rCBNI5FfV9UFku1i59gK?usp=drive_link"

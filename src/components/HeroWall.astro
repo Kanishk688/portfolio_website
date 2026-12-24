@@ -1,5 +1,5 @@
 ---
-// HERO REELS — beech me Agni-5 aur BrahMos (sabse badi), dono taraf
+// HERO REELS — beech me sabse zyada dekhi gayi reel aur ek ad (sabse badi), dono taraf
 // baaki reels thodi chhoti hoti hui. Saari reels poori dikhti hain
 // (na crop, na dhundhle kinaare) aur bina awaaz chalti rehti hain.
 // Desktop: 6 reels. Tablet: 4. Phone: sirf beech ki 2.
@@ -14,12 +14,12 @@ import { videos } from '../data/videos';
 // bas yehi ek tarah ka kaam hota hai. Phone pe sirf beech ki do dikhti hain,
 // isliye beech me ek ad aur ek explainer — dono tarah ka kaam turant dikhe.
 const row: { id: string; level: number }[] = [
-  { id: 's400', level: 2 },
-  { id: 'sixplaces', level: 1 },
+  { id: 'agni5', level: 2 },
+  { id: 'port', level: 1 },
+  { id: 'kaudi', level: 0 },
   { id: 'fiveworlds', level: 0 },
-  { id: 'agni5', level: 0 },
-  { id: 'laser', level: 1 },
-  { id: 'helmet', level: 2 },
+  { id: 'gold', level: 1 },
+  { id: 'sixplaces', level: 2 },
 ];
 const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
 ---
@@ -172,7 +172,7 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
     .stage { --w: min(14rem, 27vw); }
     .lv2 { display: none; }
   }
-  /* phone: sirf Agni-5 aur BrahMos, badi */
+  /* phone: sirf beech wali do, badi */
   @media (max-width: 560px) {
     .stage { --w: calc((100vw - 2.75rem) / 2); gap: 0.75rem; padding-inline: 1rem; }
     .lv1 { display: none; }

@@ -31,7 +31,7 @@ tags: ["Textbook", "Grade 3", "Music"]
 date: 2026-10-30
 featured: true
 company: "Possibility Edutech — Jaipuria Group"
-role: "Assistant Manager, AI Initiatives"
+role: "Assistant Manager, Digital Initiatives (AI)"
 tools: ["GPT Image", "Magnific", "Photoshop", "Python"]
 eraNote: "By late 2026 a model could keep a mascot and a cast of children consistent across a book, so the work shifted to accuracy. A sargam staircase needs its seven swaras in the right order, a rest has to look like silence, and a child singing 'aa' needs an open mouth. Those details were checked against the manuscript one image at a time."
 ---

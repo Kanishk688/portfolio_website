@@ -8,6 +8,23 @@
 //
 // group = home page pe kis hisse me dikhegi.
 
+// Views Instagram app/grid se haath se padhe gaye hain. Naye number daalo to
+// ye tareekh bhi badlo, kyunki page pe yahi likhi aati hai.
+export const VIEWS_ON = '25 December 2026';
+
+export type Topic = 'everyday' | 'science' | 'defence';
+export const TOPICS: { id: Topic; title: string }[] = [
+  { id: 'everyday', title: 'Everyday things' },
+  { id: 'science', title: 'Science and nature' },
+  { id: 'defence', title: 'Defence and engineering' },
+];
+
+// 17900000 -> "17.9M", 804000 -> "804K", 8655 -> "8.6K"
+export const short = (n: number) =>
+  n >= 1e6 ? `${(Math.floor(n / 1e5) / 10).toFixed(1).replace(/\.0$/, '')}M`
+  : n >= 1e4 ? `${Math.floor(n / 1e3)}K`
+  : `${(Math.floor(n / 100) / 10).toFixed(1).replace(/\.0$/, '')}K`;
+
 export type Video = {
   id: string;
   title: string;          // English naam — recruiter ke liye
@@ -16,13 +33,216 @@ export type Video = {
   made: string;           // kab bani, e.g. "Nov 2026"
   length: string;         // "1:24"
   tools: string[];
-  group: 'explainer' | 'chapter' | 'ad';
+  group: 'explainer' | 'chapter' | 'ad' | 'campaign';
+  topic?: Topic;          // explainers home page pe isi hisaab se bante hain
+  views?: number;         // Instagram se padhe hue views (tareekh: VIEWS_ON)
   brand?: string;         // kiske liye bani — sirf ads ke liye
   wide?: boolean;         // 16:9 video (baaki sab 9:16 reels hain)
   link?: string;          // Instagram post, agar post hui ho
+  silent?: boolean;       // is copy me awaaz nahi hai (gaana kisi aur ka tha)
+  credit?: string;        // asli photo/footage ka credit, player me dikhta hai
 };
 
 export const videos: Video[] = [
+  // ---- real estate campaign (kalpanik project, hiring brief ke liye) ----
+  {
+    id: 'aurelia',
+    title: 'Aurelia Residences: the campaign film',
+    summary:
+      'A 37-second film for a fictional luxury address in Delhi. City noise is cut off by one closing door, and the quiet is what gets sold. The building, the presenter and her voice are all generated.',
+    made: 'Dec 2026',
+    length: '0:37',
+    tools: ['Nano Banana 2.1', 'Veo 3.1', 'Creatify Aurora 2', 'ElevenLabs', 'FFmpeg', 'RIFE'],
+    group: 'campaign',
+    wide: true,
+  },
+
+  // ---- @unseen.3d ki reels ----
+  {
+    id: 'kaudi',
+    title: 'The money before the rupee',
+    original: 'Phooti Kaudi se Rupaya',
+    summary: '“Phooti kaudi nahi dunga” is not just a saying, it was a real currency. From the broken cowrie to damdi, dhela, pai, paisa and anna, all the way up to one rupee.',
+    made: 'Dec 2026',
+    length: '0:29',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 17900000,
+    link: 'https://www.instagram.com/reel/Dg5LxdloHQV/',
+    credit: 'Coin photos: Wikimedia Commons (CC BY-SA).',
+  },
+  {
+    id: 'port',
+    title: 'The lint in your charging port',
+    original: 'Port ki Rui',
+    summary: 'Your phone only charges when you wiggle the cable? The cable is fine. Pocket lint is packed into the port, and every time you plug in, you push it deeper.',
+    made: 'Dec 2026',
+    length: '0:30',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 7200000,
+    link: 'https://www.instagram.com/reel/DhAN_wzo-N2/',
+  },
+  {
+    id: 'gold',
+    title: 'Turning lead into gold',
+    original: 'Lead se Gold',
+    summary: 'Lead has 82 protons, gold has 79. A hammer or a flame cannot remove the three in between, but two lead nuclei nearly touching inside a 27 km ring can, for an instant.',
+    made: 'Dec 2026',
+    length: '0:45',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'science',
+    views: 5700000,
+    link: 'https://www.instagram.com/reel/DhRgMlVoL0e/',
+  },
+  {
+    id: 'tank',
+    title: 'The groom who came on a tank',
+    original: 'Fauji Dulha',
+    summary: 'An army groom skips the horse and arrives at his wedding on a tank. The turret swings round to the mandap, everyone holds their breath, and it fires flowers. A short story with no dialogue, played here without its song.',
+    made: 'Nov 2026',
+    length: '0:24',
+    tools: ['Blender', 'Python'],
+    group: 'explainer',
+    topic: 'defence',
+    views: 402000,
+    link: 'https://www.instagram.com/reel/DgUQjEDI_d3/',
+    silent: true,
+  },
+  {
+    id: 'apache',
+    title: 'Three weapons in one: the Apache revolver',
+    original: 'Apache Revolver',
+    summary: 'A handgun, brass knuckles and a folding knife in a single pocket design from 19th-century Paris. The knuckle guard folds round to become the grip.',
+    made: 'Dec 2026',
+    length: '0:23',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'defence',
+    views: 357000,
+    link: 'https://www.instagram.com/reel/DhUBs0xhkL2/',
+  },
+  {
+    id: 'chavanni',
+    title: 'The 25-paise coin that held a childhood',
+    original: 'Chavanni',
+    summary: 'A childhood told through one small coin: orange sweets, marbles, a cassette rewound with a pencil, and someone on the roof turning the TV antenna. The chavanni was withdrawn in 2011.',
+    made: 'Dec 2026',
+    length: '0:29',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 142000,
+    link: 'https://www.instagram.com/reel/Dg7ib3LIS8J/',
+  },
+  {
+    id: 'stapler',
+    title: 'How a stapler bends the pin',
+    original: 'Stapler ki Pin',
+    summary: 'The blade pushes one pin through the paper, two small grooves underneath fold its legs inwards, and a spring slides the next pin forward. One mechanism, eleven seconds.',
+    made: 'Dec 2026',
+    length: '0:11',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 99800,
+    link: 'https://www.instagram.com/reel/DhQrO0FI9zW/',
+  },
+  {
+    id: 'brahmastra',
+    title: 'BrahMos and its faster successor',
+    original: 'BrahMos vs Brahmastra',
+    summary: 'BrahMos flies at about three times the speed of sound. Brahmastra, the hypersonic missile India is still developing, is meant to pass five. The two are flown side by side to show what that gap means.',
+    made: 'Dec 2026',
+    length: '0:34',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'defence',
+    views: 94700,
+    link: 'https://www.instagram.com/reel/Dg5mXmeI4hY/',
+    credit: 'The airbase clip is real footage released by the Indian Air Force in May 2025. Everything else is a 3D simulation.',
+  },
+  {
+    id: 'pralay',
+    title: 'Pralay: the missile that turns in flight',
+    original: 'Pralay',
+    summary: 'Radar can work out where an ordinary ballistic missile will land. This one turns in the middle of its flight, so the prediction is wrong. The chase and the strike are simulated.',
+    made: 'Dec 2026',
+    length: '0:29',
+    tools: ['Blender', 'Python', 'GPU smoke renderer', 'AI voice'],
+    group: 'explainer',
+    topic: 'defence',
+    views: 79500,
+    link: 'https://www.instagram.com/reel/DhU4xcioBWn/',
+  },
+  {
+    id: 'hydrogen',
+    title: 'India’s first hydrogen train',
+    original: 'Hydrogen Train',
+    summary: 'No overhead wire and no diesel, so how does it move? Inside the power car: hydrogen from the tanks meets oxygen from the air, electricity comes out, and the only exhaust is water.',
+    made: 'Nov 2026',
+    length: '0:49',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 26200,
+    link: 'https://www.instagram.com/reel/DgacznSoxUu/',
+  },
+  {
+    id: 'screen',
+    title: 'Why your phone ignores a glove',
+    original: 'Screen aur Ungli',
+    summary: 'A touchscreen does not feel pressure. It holds a tiny charge at every crossing of a hidden grid, and your finger steals a little of it. A glove or a pen does not, and a raindrop does.',
+    made: 'Dec 2026',
+    length: '0:35',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 21400,
+    link: 'https://www.instagram.com/reel/DhDd1ODIDqe/',
+  },
+  {
+    id: 'syahi',
+    title: 'The ink soap cannot wash off',
+    original: 'Chunav ki Syahi',
+    summary: 'Voting ink contains silver. Sunlight fixes it to the skin and turns it dark, and it only leaves when a new nail grows out. All of it comes from one company in Mysore.',
+    made: 'Dec 2026',
+    length: '0:37',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'science',
+    views: 8648,
+    link: 'https://www.instagram.com/reel/Dg_laxnIvx1/',
+  },
+  {
+    id: 'lift',
+    title: 'The lift is falling. What do you do?',
+    original: 'Lift Girti Hai?',
+    summary: 'Eighteen floors up, the ropes snap. Jump, lie down or press every button? The camera goes inside the shaft to test all three, and only one of them helps.',
+    made: 'Nov 2026',
+    length: '0:40',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'everyday',
+    views: 8407,
+    link: 'https://www.instagram.com/reel/DgvGc2HIeNC/',
+  },
+  {
+    id: 'voyager',
+    title: 'Voyager 1, one light-day away',
+    original: 'Voyager 1',
+    summary: 'In November 2026 Voyager 1 reached a distance that light itself needs a full day to cross. Launched in 1977 for a five-year job, it is still calling home.',
+    made: 'Nov 2026',
+    length: '0:54',
+    tools: ['Blender', 'Python', 'AI voice'],
+    group: 'explainer',
+    topic: 'science',
+    views: 5046,
+    link: 'https://www.instagram.com/reel/Df5FQbOou6L/',
+  },
   {
     id: 's400',
     title: 'S-400 vs Erieye: a 300 km shot',
@@ -32,6 +252,8 @@ export const videos: Video[] = [
     length: '0:32',
     tools: ['Blender', 'Python', 'AI voice', 'AI music'],
     group: 'explainer',
+    topic: 'defence',
+    views: 31800,
     link: 'https://www.instagram.com/reel/DgNu5DDIXZO/',
   },
   {
@@ -43,6 +265,8 @@ export const videos: Video[] = [
     length: '0:34',
     tools: ['Blender', 'Python', 'Mantaflow smoke sim', 'AI voice'],
     group: 'explainer',
+    topic: 'defence',
+    views: 266000,
     link: 'https://www.instagram.com/reel/DgLLbBRIM0Z/',
   },
   {
@@ -54,6 +278,8 @@ export const videos: Video[] = [
     length: '0:36',
     tools: ['Blender', 'Python', 'AI voice'],
     group: 'explainer',
+    topic: 'defence',
+    views: 804000,
     link: 'https://www.instagram.com/reel/DgIqO1voodO/',
   },
   {
@@ -65,6 +291,9 @@ export const videos: Video[] = [
     length: '0:30',
     tools: ['three.js', 'HyperFrames', 'AI voice', 'AI music'],
     group: 'explainer',
+    topic: 'defence',
+    views: 53000,
+    link: 'https://www.instagram.com/reel/DfWvbkQhFi7/',
   },
   {
     id: 'ev',
@@ -75,6 +304,7 @@ export const videos: Video[] = [
     length: '1:08',
     tools: ['Blender', 'Python', 'AI voice'],
     group: 'explainer',
+    topic: 'everyday',
   },
   {
     id: 'doodh',
@@ -85,6 +315,9 @@ export const videos: Video[] = [
     length: '0:39',
     tools: ['Blender', 'Python', 'AI voice'],
     group: 'explainer',
+    topic: 'everyday',
+    views: 8655,
+    link: 'https://www.instagram.com/reel/Df9R7jXo4jm/',
   },
   {
     id: 'cable',
@@ -95,6 +328,9 @@ export const videos: Video[] = [
     length: '0:43',
     tools: ['Blender', 'Python', 'AI voice'],
     group: 'explainer',
+    topic: 'everyday',
+    views: 3571,
+    link: 'https://www.instagram.com/reel/Df4M5lEo80Y/',
   },
   {
     id: 'laser',
@@ -105,6 +341,8 @@ export const videos: Video[] = [
     length: '0:30',
     tools: ['Blender', 'three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'everyday',
+    views: 1700000,
     link: 'https://www.instagram.com/reel/DfSobEUIHy-/',
   },
   {
@@ -116,6 +354,9 @@ export const videos: Video[] = [
     length: '1:13',
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'science',
+    views: 3631,
+    link: 'https://www.instagram.com/reel/DfUn0POhyr0/',
   },
   {
     id: 'yamuna',
@@ -126,6 +367,8 @@ export const videos: Video[] = [
     length: '1:03',
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'science',
+    views: 23200,
     link: 'https://www.instagram.com/reel/DfQAhS9ojLx/',
   },
   {
@@ -137,6 +380,8 @@ export const videos: Video[] = [
     length: '1:03',
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'science',
+    views: 3634,
     link: 'https://www.instagram.com/reel/DfFK_g6BKaB/',
   },
   {
@@ -148,6 +393,8 @@ export const videos: Video[] = [
     length: '1:04',
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'science',
+    views: 23900,
     link: 'https://www.instagram.com/reel/DfCb1tuorow/',
   },
   {
@@ -159,6 +406,8 @@ export const videos: Video[] = [
     length: '1:24',
     tools: ['three.js', 'HyperFrames', 'AI voice'],
     group: 'explainer',
+    topic: 'science',
+    views: 4546,
     link: 'https://www.instagram.com/reel/DfAnz19IrWT/',
   },
 

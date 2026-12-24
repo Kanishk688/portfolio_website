@@ -13,7 +13,7 @@ export type Exp = {
 
 export const experience: Exp[] = [
   {
-    role: 'Assistant Manager, AI Initiatives',
+    role: 'Assistant Manager, Digital Initiatives (AI)',
     org: 'Possibility Edutech (Jaipuria Group)',
     when: 'Feb 2026 – Present',
     line: 'Built the AI pipeline that illustrates the group’s school textbooks, from manuscript to print.',
@@ -29,18 +29,19 @@ export const experience: Exp[] = [
     role: 'Creator',
     org: 'Unseen.3d on Instagram',
     when: 'Oct 2026 – Present',
-    line: '3D science and defence explainers, rendered entirely in code.',
+    line: 'My own channel: short 3D films about everyday things, science and defence, built in code.',
     numbers: [
-      { n: '1M+', label: 'views on best reel' },
-      { n: '12', label: 'reels shown here' },
+      { n: '17.9M', label: 'views on best reel' },
+      { n: '34M+', label: 'views in all' },
+      { n: '27', label: 'reels here' },
     ],
-    images: ['/video/agni5.webp', '/video/gangajal.webp', '/video/ev.webp'],
+    images: ['/video/kaudi.webp', '/video/gold.webp', '/video/agni5.webp'],
     link: { href: '/#videos', label: 'Watch the videos' },
   },
   {
-    role: 'AI & IoT Generalist',
+    role: 'Software Developer (Intern, then Full-Time)',
     org: 'Wippi, Bengaluru',
-    when: 'Nov 2024 – Dec 2025',
+    when: 'Dec 2024 – Feb 2026',
     line: 'Made illustrated comics for a voice-AI kids’ startup and voiced them with my ElevenLabs engine.',
     numbers: [
       { n: '25+', label: 'comics' },

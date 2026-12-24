@@ -6,6 +6,10 @@
 //   4. neeche: project ke baare me + us saal ke tools ki seema + agle projects
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import { kindOf } from '../../data/kinds';
+import { videos } from '../../data/videos';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -37,6 +41,12 @@ const chip = (c: string) => {
 };
 
 const isComic = d.medium === 'comics';
+const kind = kindOf(d.medium);
+// Campaign: pehle film aur soch, phir frames. Kitaab: pehle images, soch neeche.
+const film = videos.find((v) => v.id === d.film);
+const storyFirst = !!film;
+// In do hisson me khade (9:16) photo hain; 2 bade column me khaali jagah bachti hai, isliye 3 column
+const tall = ['Made for each medium', 'The presenter'];
 const shown = items.filter((i) => !i.chapter?.startsWith('Rejected attempts')).length;
 const madeOn = d.date.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
 const title = d.title.replace(/ — Textbook Illustrations$/, '');
@@ -45,7 +55,11 @@ const all = await getCollection('projects');
 const sameKind = all
   .filter((p) => p.id !== project.id && p.data.medium === d.medium)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const more = sameKind.slice(0, 3);
+// Apni tarah ka aur kaam na ho (e.g. ek hi campaign) to doosra featured kaam dikhao
+const more = (sameKind.length ? sameKind : all
+  .filter((p) => p.id !== project.id && p.data.medium === 'illustration')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())).slice(0, 3);
+const moreTitle = sameKind.length ? kind.more : 'More work';
 
 let idx = 0;
 ---
@@ -54,7 +68,7 @@ let idx = 0;
   <main>
     <header class="p-head">
       <div class="wrap">
-        <a class="back" href={isComic ? '/#comics' : '/#illustration'}>Back to all work</a>
+        <a class="back" href={kind.back}>Back to all work</a>
         <h1 class="h-hero p-title">{title}</h1>
         <p class="lede p-sum">{d.summary}</p>
 
@@ -62,14 +76,23 @@ let idx = 0;
           <div><dt>Made</dt><dd>{madeOn}</dd></div>
           {d.company && <div><dt>For</dt><dd>{d.company}</dd></div>}
           {d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
-          <div><dt>{isComic ? 'Pages' : 'Illustrations'}</dt><dd>{shown}</dd></div>
+          <div><dt>{kind.units[0].toUpperCase() + kind.units.slice(1)}</dt><dd>{shown}</dd></div>
         </dl>
         <p class="tap-hint">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span>Tap any {isComic ? 'page' : 'illustration'} to see it full screen</span>
+          <span>Tap any {kind.unit} to see it full screen</span>
         </p>
       </div>
     </header>
+
+    {film && (
+      <section class="wrap film">
+        <VideoCard v={film} />
+        <div class="film-story">
+          <div class="prose"><Content /></div>
+        </div>
+      </section>
+    )}
 
     {groups.length > 1 && (
       <nav class="chips-bar" aria-label="Jump to a chapter">
@@ -87,10 +110,10 @@ let idx = 0;
           {group.chapter && (
             <div class="part-head">
               <h2>{group.chapter}</h2>
-              <span class="meta">{group.images.length} {isComic ? 'pages' : 'images'}</span>
+              <span class="meta">{group.images.length} {group.images.length === 1 ? (isComic ? 'page' : 'image') : (isComic ? 'pages' : 'images')}</span>
             </div>
           )}
-          <div class:list={['plates', isComic && 'plates-comic']}>
+          <div class:list={['plates', (isComic || d.medium === 'layout') && 'plates-comic', d.medium === 'campaign' && !tall.includes(group.chapter) && 'plates-wide']}>
             {group.images.map((img) => (
               <figure class="plate">
                 <button type="button" class="plate-btn" aria-label="View larger">
@@ -114,7 +137,7 @@ let idx = 0;
       <!-- ---------- about this project ---------- -->
       <section class="about-proj">
         <div>
-          <h2 class="h-section">About this project</h2>
+          <h2 class="h-section">{storyFirst ? 'How it was made' : 'About this project'}</h2>
           {d.tools.length > 0 && (
             <dl class="facts facts-tight">
               <div><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></div>
@@ -133,13 +156,13 @@ let idx = 0;
               <p>{d.eraNote}</p>
             </div>
           )}
-          <div class="prose"><Content /></div>
+          {!storyFirst && <div class="prose"><Content /></div>}
         </div>
       </section>
 
       {more.length > 0 && (
         <section class="more">
-          <h2 class="h-section">More {isComic ? 'comics' : 'books'}</h2>
+          <h2 class="h-section">{moreTitle}</h2>
           <div class="proj-grid" style="margin-top:1.5rem;">
             {more.map((p) => <ProjectCard p={p} />)}
           </div>
@@ -147,6 +170,8 @@ let idx = 0;
       )}
     </div>
   </main>
+
+  {film && <VideoPlayer />}
 
   <!-- ===== LIGHTBOX ===== -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
@@ -282,6 +307,16 @@ let idx = 0;
 
   .plates { columns: 3 16rem; column-gap: 1.25rem; }
   .plates-comic { columns: 4 13rem; }
+  .plates-wide { columns: 2 24rem; }
+
+  /* campaign: film poori chaudai, uske neeche kahani do column me */
+  .film { padding-bottom: 3rem; }
+  .film :global(.vcard) { width: 100%; }
+  .film :global(.vtitle), .film :global(.vorig) { display: none; }
+  .film-story { margin-top: 2rem; }
+  .film-story .prose { max-width: none; columns: 2 26rem; column-gap: 3.5rem; }
+  .film-story .prose :global(p) { break-inside: avoid; }
+  .film-story .prose :global(h2) { break-after: avoid; }
   .plate { break-inside: avoid; margin: 0 0 1.25rem; }
   .tap-hint {
     display: inline-flex; align-items: center; gap: 0.5rem;

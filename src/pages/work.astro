@@ -7,11 +7,14 @@ import VideoPlayer from '../components/VideoPlayer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import { videos } from '../data/videos';
+import { systems } from '../data/systems';
 
 const all = await getCollection('projects');
 const newest = (a: any, b: any) => b.data.date.getTime() - a.data.date.getTime();
 const books = all.filter((p) => p.data.medium === 'illustration').sort(newest);
 const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
+const campaigns = all.filter((p) => p.data.medium === 'campaign').sort(newest);
+const layouts = all.filter((p) => p.data.medium === 'layout').sort(newest);
 ---
 
 <Layout title="All work — Kanishk Verma">
@@ -19,10 +22,14 @@ const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
     <div class="wrap">
       <h1 class="h-hero">All work</h1>
       <p class="lede" style="margin-top:1rem;">
-        {videos.length} videos, {books.length} textbooks and {comics.length} comics. Click a video to watch it,
-        or a book to see every illustration in it.
+        One real estate campaign, {videos.length} videos, {books.length} textbooks, {comics.length} comics, 13 activity kits and {systems.length} code projects.
+        Click a video to watch it, or a card to see everything inside.
       </p>
-      <h2 class="h-section" style="margin-top:3rem;">Videos</h2>
+      <h2 class="h-section" style="margin-top:3rem;">Campaign</h2>
+      <div class="proj-grid" style="margin-top:1.5rem;">
+        {campaigns.map((p) => <ProjectCard p={p} />)}
+      </div>
+      <h2 class="h-section" style="margin-top:4rem;">Videos</h2>
       <div class="vgrid">
         {videos.map((v) => <VideoCard v={v} />)}
       </div>
@@ -39,6 +46,14 @@ const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
       <div class="proj-grid" style="margin-top:1.5rem;">
         {comics.map((p) => <ProjectCard p={p} />)}
       </div>
+      <h2 class="h-section" style="margin-top:4rem;">Print design</h2>
+      <div class="proj-grid" style="margin-top:1.5rem;">
+        {layouts.map((p) => <ProjectCard p={p} />)}
+      </div>
+      <h2 class="h-section" style="margin-top:4rem;">Systems and code</h2>
+      <ul class="code-list">
+        {systems.map((s) => <li><a href={s.code} target="_blank" rel="noopener">{s.name}</a><span>{s.line}</span></li>)}
+      </ul>
     </div>
   </section>
 
@@ -47,6 +62,9 @@ const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
 
 <style>
   .sec-w { padding-block: 3.5rem; }
+  .code-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; max-width: 60ch; }
+  .code-list a { display: block; font-weight: 680; font-size: 1.15rem; color: var(--sun); text-decoration: underline; text-underline-offset: 3px; }
+  .code-list span { color: var(--ink-2); }
   .vgrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr));

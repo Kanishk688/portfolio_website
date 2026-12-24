@@ -40,6 +40,8 @@ const projects = defineCollection({
       'animation',
       'characters',
       'interactive',
+      'campaign',                               // poora ad campaign (film + frames)
+      'layout',                                 // print design: kits, booklets
     ]).default('illustration'),
 
     // ---- KAB AUR KIN HAALAAT ME BANA ----
@@ -53,6 +55,7 @@ const projects = defineCollection({
     eraNote: z.string().optional(),             // us waqt ki asli rukawat — bahana nahi, spec
     externalUrl: z.string().optional(),         // poora kaam kahin aur pada hai (e.g. Drive)
     externalLabel: z.string().optional(),       // us link pe kya likha ho
+    film: z.string().optional(),                // videos.ts ki id: project page pe sabse upar film
   }),
 });
 

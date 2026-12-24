@@ -10,16 +10,16 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-Styling-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Hosting-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 
-<a href="https://kannisshk.pages.dev"><img src="readme/site-hero.jpg" width="100%" alt="Portfolio home page: headline and a wall of 3D explainer videos"></a>
+<a href="https://kannisshk.pages.dev"><img src="readme/site-hero.jpg" width="100%" alt="Portfolio home page: headline and a wall of reels and brand films"></a>
 
 </div>
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>34M+</h2>views on 27 reels built in code</td>
 <td align="center" width="25%"><h2>1,500+</h2>print-ready illustrations</td>
 <td align="center" width="25%"><h2>10+</h2>textbooks</td>
 <td align="center" width="25%"><h2>25+</h2>illustrated comics</td>
-<td align="center" width="25%"><h2>13</h2>3D explainer videos, rendered in code</td>
 </tr>
 </table>
 
@@ -29,13 +29,21 @@
 
 ## What's on the site
 
-### 3D explainer videos
-Science and defence explainers for [@unseen.3d](https://www.instagram.com/unseen.3d/): Agni-5, BrahMos, S-400, the F-35 helmet, an electric car's motor and more. Every scene is built in code (Three.js, Blender, HyperFrames) by an AI agent I direct. How they are made → [agentic-3d-explainer-pipeline](https://github.com/Kanishk688/agentic-3d-explainer-pipeline)
+### Real estate campaign
+[Aurelia Residences](https://kannisshk.pages.dev/work/aurelia-residences/): a full launch campaign for a fictional luxury address in Delhi. One idea, 20 frames, a presenter, a 37-second film and four ad formats, with no shoot. The rejected frames are on the page too, with the reason for each.
 
-<img src="readme/site-videos.jpg" width="100%" alt="Grid of 3D explainer videos on the site">
+<img src="readme/site-campaign.jpg" width="100%" alt="Campaign section: the film, the campaign line and six frames">
+
+### Brand films
+Four ads for the menswear label Hallstatt, built from the product photos on their website at ₹837 per finished ad. Full breakdown → [hallstatt-ads](https://github.com/Kanishk688/hallstatt-ads)
+
+### 3D reels
+27 short films for [@unseen.3d](https://www.instagram.com/unseen.3d/), 17.9M views on the best one: old Indian coins, a phone's charging port, lead into gold, BrahMos, the F-35 helmet and more. Every scene is built in code (Three.js, Blender, HyperFrames) by an AI agent I direct. How they are made → [agentic-3d-explainer-pipeline](https://github.com/Kanishk688/agentic-3d-explainer-pipeline)
+
+<img src="readme/site-videos.jpg" width="100%" alt="The most watched reels on the site, with their view counts">
 
 ### Textbook illustration
-Science, music and English textbooks, made with my AI pipeline at Possibility Edutech (Jaipuria Group) and printed for 60+ schools. How they are made → [genai-illustration-pipeline](https://github.com/Kanishk688/genai-illustration-pipeline)
+Nine science, music and English textbooks, made with my AI pipeline at Possibility Edutech (Jaipuria Group) and printed for 60+ schools. How they are made → [genai-illustration-pipeline](https://github.com/Kanishk688/genai-illustration-pipeline)
 
 <img src="readme/illustration-mosaic.jpg" width="100%" alt="Illustrations from the science, music and English textbooks">
 
@@ -79,10 +87,10 @@ Node version is pinned in `.node-version`.
 ```
 src/
 ├─ content.config.ts              content-collection schema
-├─ content/projects/*.md          one Markdown file per book or comic
-├─ data/                          video list for the explainer and chapter-video sections
+├─ content/projects/*.md          one Markdown file per book, comic, campaign or kit
+├─ data/                          video list, GitHub projects, jobs, and the words used for each kind of work
 ├─ pages/
-│  ├─ index.astro                 landing: hero video wall, videos, books, comics, about
+│  ├─ index.astro                 landing: hero wall, campaign, ads, reels, code, books, comics, about
 │  ├─ work.astro                  all case studies
 │  └─ work/[...slug].astro        renders each project from the collection
 ├─ components/                    hero wall, video cards and player, project and experience cards

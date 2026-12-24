@@ -3,12 +3,13 @@
 // Links home page ke sections pe le jaate hain, taaki recruiter
 // ek click me kisi bhi tarah ka kaam dekh sake.
 const links = [
+  { href: '/#campaign', label: 'Campaign' },
   { href: '/#ads', label: 'Ads' },
   { href: '/#videos', label: 'Videos' },
+  { href: '/#systems', label: 'Code' },
   { href: '/#illustration', label: 'Illustration' },
   { href: '/#comics', label: 'Comics' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#about', label: 'About' },
 ];
 ---
 
@@ -20,9 +21,9 @@ const links = [
         <li><a href={l.href}>{l.label}</a></li>
       ))}
     </ul>
-    <a class="ig" href="https://www.instagram.com/unseen.3d/" target="_blank" rel="noopener" aria-label="Instagram: @unseen.3d">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
-      <span>@unseen.3d</span>
+    <a class="ig" href="/Kanishk_Kumar_Verma_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Resume</span>
     </a>
     <a class="btn head-btn" href="mailto:kanishkverma688@gmail.com" aria-label="Email me">
       <svg class="mail-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -44,7 +45,7 @@ const links = [
   .nav {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.35rem;
     height: 4rem;
   }
   .brand {
@@ -58,7 +59,7 @@ const links = [
   .brand-tx { display: inline-block; min-width: 7.4em; }
   .links {
     display: flex;
-    gap: 1.6rem;
+    gap: 1.35rem;
     margin: 0 0 0 auto;
     padding: 0;
     list-style: none;
@@ -87,7 +88,7 @@ const links = [
   .ig:hover { border-color: var(--sun); color: var(--sun); }
   .mail-ic { display: none; }
 
-  @media (max-width: 980px) {
+  @media (max-width: 1120px) {
     .site-head { position: static; }
     .nav { height: auto; flex-wrap: wrap; gap: 0.4rem 0.5rem; padding-block: 0.7rem; }
     .links { order: 3; width: 100%; margin: 0; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; }

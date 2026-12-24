@@ -31,7 +31,7 @@ tags: ["Textbook", "Grade 4", "Music"]
 date: 2026-11-19
 featured: true
 company: "Possibility Edutech — Jaipuria Group"
-role: "Assistant Manager, AI Initiatives"
+role: "Assistant Manager, Digital Initiatives (AI)"
 tools: ["GPT Image", "Magnific", "Photoshop", "Python"]
 eraNote: "By late 2026 a model could hold a mascot and a cast of children steady across a whole book. What it still could not do on its own was get the music right: a taal wheel needs the correct bols in the correct order, a raag diagram has to leave out exactly the notes the raag leaves out, and a singing child's mouth has to match the vowel being sung. Every one of those was checked by hand against the manuscript."
 ---

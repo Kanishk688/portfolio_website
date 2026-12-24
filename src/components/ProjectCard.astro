@@ -5,6 +5,7 @@
 // card pe andar ki 3 images ki jhalak + "+20".
 // size = 'is-feature' (badi) / 'is-wide' (do khaane chaudi).
 import type { CollectionEntry } from 'astro:content';
+import { kindOf } from '../data/kinds';
 interface Props { p: CollectionEntry<'projects'>; size?: string }
 const { p, size = '' } = Astro.props;
 
@@ -12,9 +13,7 @@ const inside = p.data.gallery
   .map((g) => (typeof g === 'string' ? { src: g, chapter: undefined } : g))
   .filter((g) => !g.chapter?.startsWith('Rejected attempts'));
 const n = inside.length;
-const isComic = p.data.medium === 'comics';
-const unit = isComic ? 'pages' : 'illustrations';
-const verb = isComic ? 'Read' : 'See';
+const { units: unit, verb } = kindOf(p.data.medium);
 const title = p.data.title.replace(/ — Textbook Illustrations$/, '');
 
 // Bade card pe: andar ki 3 alag-alag images (cover ko chhod ke), kitaab me door-door se
