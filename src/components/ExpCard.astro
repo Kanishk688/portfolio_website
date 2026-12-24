@@ -2,13 +2,14 @@
 // Ek job ka card: upar us job ka asli kaam (3 images), neeche role, ek line,
 // bade numbers aur kaam dekhne ka button.
 import type { Exp } from '../data/experience';
+import { pic } from '../data/pic';
 interface Props { e: Exp }
 const { e } = Astro.props;
 ---
 
 <article class="exp">
   <a class="exp-pics" href={e.link.href} aria-label={e.link.label}>
-    {e.images.map((src) => <img src={src} alt="" loading="lazy" />)}
+    {e.images.map((src) => <img {...pic(src, '(max-width: 900px) 240px, 380px')} alt="" loading="lazy" />)}
   </a>
   <div class="exp-body">
     <p class="exp-when">{e.when}</p>

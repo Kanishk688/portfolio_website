@@ -5,6 +5,7 @@
 // (halki lehar ke saath), neeche "Play with sound" aur video ki lambai.
 // Chalne wali clip: public/video/<id>-hero.mp4 (6 sec).
 import { short, type Video } from '../data/videos';
+import { pic } from '../data/pic';
 interface Props { v: Video }
 const { v } = Astro.props;
 // Badge sirf wahan jahan number bolta hai; baaki ke views player me likhe hain.
@@ -13,7 +14,7 @@ const badge = v.views && v.views >= 50000 ? short(v.views) : '';
 
 <button type="button" class:list={['vcard', v.wide && 'vcard-wide']} data-vid={v.id} aria-label={`Play: ${v.title}`}>
   <span class="vframe">
-    <img src={`/video/${v.id}.webp`} alt="" loading="lazy" />
+    <img {...pic(`/video/${v.id}.webp`, v.wide ? '(max-width: 900px) 360px, 800px' : '(max-width: 900px) 170px, 200px')} alt="" loading="lazy" />
     <video muted loop playsinline preload="none" data-loop={`/video/${v.id}-hero.mp4`} aria-hidden="true"></video>
     <span class="vplay" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8.5 5v14l11.5-7z" fill="currentColor" /></svg>
@@ -78,13 +79,15 @@ const badge = v.views && v.views >= 50000 ? short(v.views) : '';
     z-index: 1;
     translate: -50% -50%;
     display: grid; place-items: center;
-    width: 3.6rem; height: 3.6rem;
+    width: 3rem; height: 3rem;
     border-radius: 50%;
     background: var(--sun);
     color: var(--sun-ink);
     box-shadow: 0 0 0 5px rgba(255,197,49,.22), 0 10px 26px rgba(0,0,0,.5);
     transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s ease;
   }
+  /* chaudi film pe jagah hai, wahan bada */
+  .vcard-wide .vplay { width: 4rem; height: 4rem; }
   .vplay::before {
     content: "";
     position: absolute; inset: 0;
@@ -148,7 +151,7 @@ const badge = v.views && v.views >= 50000 ? short(v.views) : '';
   @container (max-width: 160px) {
     .vs-short { display: none; }
     .vsound { padding: 0.32rem 0.4rem; }
-    .vplay { width: 3rem; height: 3rem; }
+    .vplay { width: 2.6rem; height: 2.6rem; }
   }
   .vtitle { font-weight: 620; font-size: 1rem; line-height: 1.25; }
   .vorig { font-size: 0.85rem; color: var(--night-dim); }

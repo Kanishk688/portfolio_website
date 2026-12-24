@@ -6,6 +6,7 @@
 // size = 'is-feature' (badi) / 'is-wide' (do khaane chaudi).
 import type { CollectionEntry } from 'astro:content';
 import { kindOf } from '../data/kinds';
+import { pic } from '../data/pic';
 interface Props { p: CollectionEntry<'projects'>; size?: string }
 const { p, size = '' } = Astro.props;
 
@@ -14,6 +15,8 @@ const inside = p.data.gallery
   .filter((g) => !g.chapter?.startsWith('Rejected attempts'));
 const n = inside.length;
 const { units: unit, verb } = kindOf(p.data.medium);
+const sizes = size.includes('is-feature') || size.includes('is-full') ? '(max-width: 900px) 320px, 900px'
+  : size.includes('is-wide') ? '(max-width: 900px) 320px, 640px' : '(max-width: 900px) 160px, 380px';
 const title = p.data.title.replace(/ — Textbook Illustrations$/, '');
 
 // Bade card pe: andar ki 3 alag-alag images (cover ko chhod ke), kitaab me door-door se
@@ -24,7 +27,7 @@ const peek = size.includes('is-feature') && others.length >= 6
 ---
 
 <a class:list={['proj-card', size]} href={`/work/${p.id}/`} data-kind={p.data.medium} aria-label={`${title}: ${verb.toLowerCase()} all ${n} ${unit}`}>
-  <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>
+  <div class="thumb"><img {...pic(p.data.cover, sizes)} alt="" loading="lazy" /></div>
   <div class="cap">
     <h3 class="h-card">{title}</h3>
     <div class="cap-row">
@@ -34,7 +37,7 @@ const peek = size.includes('is-feature') && others.length >= 6
       </span>
       {peek.length > 0 && (
         <span class="peek" aria-hidden="true">
-          {peek.map((src) => <img src={src} alt="" loading="lazy" />)}
+          {peek.map((src) => <img {...pic(src, '80px')} alt="" loading="lazy" />)}
           <span class="peek-more">+{n - peek.length}</span>
         </span>
       )}

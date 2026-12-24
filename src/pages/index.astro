@@ -13,9 +13,10 @@ import { getCollection } from 'astro:content';
 import { videos, short, TOPICS, VIEWS_ON } from '../data/videos';
 import { systems } from '../data/systems';
 import { experience } from '../data/experience';
+import { pic } from '../data/pic';
+import { bento, newest } from '../data/bento';
 
 const all = await getCollection('projects');
-const newest = (a: any, b: any) => b.data.date.getTime() - a.data.date.getTime();
 const books = all.filter((p) => p.data.medium === 'illustration').sort(newest);
 const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
 
@@ -46,24 +47,14 @@ const count = (list: typeof all) => list.reduce((n, p) =>
 const bookImages = count(books);
 const comicPages = count(comics);
 
-// Bento: pehla card bada (2x2). Desktop pe 4 khaane: bada + 4 chhote se 2 lines bharti hain;
-// uske baad aakhri line me jitne card bache, unhe chauda kar do taaki khaali jagah na rahe.
-function sizes(n: number) {
-  const out = Array<string>(n).fill('');
-  out[0] = 'is-feature';
-  const rest = n - 5;
-  if (rest > 0) {
-    const k = rest % 4;
-    if (k === 1) out[n - 1] = 'is-full';
-    if (k === 2) { out[n - 1] = 'is-wide'; out[n - 2] = 'is-wide'; }
-    if (k === 3) out[n - 1] = 'is-wide';
-  }
-  // phone (2 khaane): bade card ke baad agar odd card bache to aakhri poora chauda
-  if ((n - 1) % 2 === 1) out[n - 1] += ' is-wide-sm';
-  return out;
-}
-const bookSizes = sizes(books.length);
-const comicSizes = sizes(comics.length);
+// Hallstatt: unki product photo -> usi kapde ka mera banaya frame
+const pairs = [
+  { id: 'blue', name: 'Light blue linen shirt' },
+  { id: 'sage', name: 'Sage green twill shirt' },
+  { id: 'brown', name: 'Light brown cotton shirt' },
+];
+const bookSizes = bento(books.length);
+const comicSizes = bento(comics.length);
 ---
 
 <Layout>
@@ -103,13 +94,21 @@ const comicSizes = sizes(comics.length);
 
   <!-- ====================== WHAT IS HERE ======================
        Chhe tarah ka kaam hai. Ye patti shuru me hi poora naksha de deti hai,
-       taaki recruiter seedha apne kaam ki cheez pe jaaye. -->
+       taaki recruiter seedha apne kaam ki cheez pe jaaye. Bagal me: main kaun hoon. -->
   <section class="sec index-sec" aria-label="What is on this page">
-    <div class="wrap">
-      <p class="index-lead">Six kinds of work. Jump to any of them.</p>
+    <div class="wrap index-wrap">
+      <div class="glance">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Now</dt><dd>Assistant Manager, Digital Initiatives (AI)<span>Possibility Edutech, Jaipuria Group</span></dd></div>
+          <div><dt>Before</dt><dd>Software Developer<span>Wippi, Bengaluru</span></dd></div>
+          <div><dt>Based in</dt><dd>Delhi NCR<span>Open to relocation and remote</span></dd></div>
+          <div><dt>Degree</dt><dd>B.Tech, Computer Science<span>Chandigarh University, 2025</span></dd></div>
+        </dl>
+      </div>
       <div class="index-grid">
         <a class="ix" href="#campaign">
-          <span class="ix-thumb"><img src="/work/au-01.webp" alt="" loading="lazy" /></span>
+          <span class="ix-thumb"><img {...pic('/work/au-01.webp', '80px')} alt="" loading="lazy" /></span>
           <span class="ix-body">
             <strong>Real estate campaign</strong>
             <span class="ix-meta">1 film &middot; 20 frames</span>
@@ -117,7 +116,7 @@ const comicSizes = sizes(comics.length);
           <span class="ix-new">New</span>
         </a>
         <a class="ix" href="#ads">
-          <span class="ix-thumb"><img src="/video/fiveworlds.webp" alt="" loading="lazy" /></span>
+          <span class="ix-thumb"><img {...pic('/video/fiveworlds.webp', '80px')} alt="" loading="lazy" /></span>
           <span class="ix-body">
             <strong>Brand films</strong>
             <span class="ix-meta">{ads.length} ads &middot; &#8377;837 each</span>
@@ -131,21 +130,21 @@ const comicSizes = sizes(comics.length);
           </span>
         </a>
         <a class="ix" href="#systems">
-          <span class="ix-thumb"><img src="/systems/builder.webp" alt="" loading="lazy" /></span>
+          <span class="ix-thumb"><img {...pic('/systems/builder.webp', '80px')} alt="" loading="lazy" /></span>
           <span class="ix-body">
             <strong>Systems and code</strong>
             <span class="ix-meta">{systems.length} projects on GitHub</span>
           </span>
         </a>
         <a class="ix" href="#illustration">
-          <span class="ix-thumb"><img src={books[0].data.cover} alt="" loading="lazy" /></span>
+          <span class="ix-thumb"><img {...pic(books[0].data.cover, '80px')} alt="" loading="lazy" /></span>
           <span class="ix-body">
             <strong>Textbook illustration</strong>
             <span class="ix-meta">{books.length} books &middot; {bookImages} images here</span>
           </span>
         </a>
         <a class="ix" href="#comics">
-          <span class="ix-thumb"><img src={comics[0].data.cover} alt="" loading="lazy" /></span>
+          <span class="ix-thumb"><img {...pic(comics[0].data.cover, '80px')} alt="" loading="lazy" /></span>
           <span class="ix-body">
             <strong>Comics</strong>
             <span class="ix-meta">{comics.length} comics &middot; {comicPages} pages</span>
@@ -199,7 +198,7 @@ const comicSizes = sizes(comics.length);
       </div>
 
       <a class="camp-frames" href={`/work/${campaign.id}/`} aria-label="See all campaign frames">
-        {frames.map((f) => <img src={f.src} alt={f.alt} loading="lazy" />)}
+        {frames.map((f) => <img {...pic(f.src, '(max-width: 560px) 180px, 400px')} alt={f.alt} loading="lazy" />)}
       </a>
     </div>
   </section>
@@ -217,30 +216,40 @@ const comicSizes = sizes(comics.length);
           </p>
         </div>
       </div>
-      <div class="vgrid">
-        {ads.map((v) => <VideoCard v={v} />)}
+      <div class="ads-top">
+        <div class="vgrid ads-films">
+          {ads.map((v) => <VideoCard v={v} />)}
+        </div>
+        <div class="ads-side">
+          <p class="ad-note">
+            Nobody asked for these. I made them as a pitch, then wrote up every step, every
+            product and every rupee so the arithmetic can be checked.
+          </p>
+          <dl class="ad-facts">
+            <div><dt>cost per finished ad</dt><dd>&#8377;837</dd></div>
+            <div><dt>machine time per ad</dt><dd>~45 min</dd></div>
+            <div><dt>their garments used</dt><dd>12</dd></div>
+            <div><dt>shoot days</dt><dd>0</dd></div>
+          </dl>
+          <div class="hero-cta">
+            <a class="btn" href="https://kanishk688.github.io/hallstatt-ads/" target="_blank" rel="noopener">Read the full breakdown</a>
+            <a class="btn btn-line" href="https://github.com/Kanishk688/hallstatt-ads" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
       </div>
 
-      <dl class="ad-facts">
-        <div><dt>cost per finished ad</dt><dd>&#8377;837</dd></div>
-        <div><dt>machine time per ad</dt><dd>~45 min</dd></div>
-        <div><dt>their garments used</dt><dd>12</dd></div>
-        <div><dt>shoot days</dt><dd>0</dd></div>
-      </dl>
-
-      <p class="ad-note">
-        Nobody asked for these. I made them as a pitch, then wrote up every step, every
-        product and every rupee so the arithmetic can be checked.
-      </p>
-      <p class="ad-note">
-        The explainers further down are rendered in code, because an explainer has to be
-        exact. An ad has the opposite job: it has to look photographed, so these are built
-        with image and video models instead. Same rule either way &mdash; pick what the job
-        needs, and know what it costs.
-      </p>
-      <div class="hero-cta">
-        <a class="btn" href="https://kanishk688.github.io/hallstatt-ads/" target="_blank" rel="noopener">Read the full breakdown</a>
-        <a class="btn btn-line" href="https://github.com/Kanishk688/hallstatt-ads" target="_blank" rel="noopener">Source on GitHub</a>
+      <h3 class="sub-head">From their product photo to my frame</h3>
+      <div class="pairs">
+        {pairs.map((p) => (
+          <figure class="pair">
+            <div class="pair-in">
+              <span class="pair-a"><img {...pic(`/ads/${p.id}-photo.webp`, '240px')} alt={`Hallstatt's own product photo of the ${p.name.toLowerCase()}`} loading="lazy" /><em>Their photo</em></span>
+              <span class="pair-b"><img {...pic(`/ads/${p.id}-frame.webp`, '200px')} alt={`The ${p.name.toLowerCase()} in a frame I generated`} loading="lazy" /><em>My frame</em></span>
+              <span class="pair-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </div>
+            <figcaption>{p.name}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
@@ -278,9 +287,16 @@ const comicSizes = sizes(comics.length);
       </details>
 
       <h3 class="sub-head">Textbook chapter video</h3>
-      <div class="vgrid vgrid-mixed">
-        {otherMotion.map((v) => <VideoCard v={v} />)}
-      </div>
+      {otherMotion.map((v) => (
+        <div class="chapter">
+          <VideoCard v={v} />
+          <div>
+            <p class="camp-line">A Grade 5 lesson that explains itself.</p>
+            <p class="ad-note">{v.summary} It runs {v.length}.</p>
+            <div class="hero-cta"><a class="btn btn-line" href="/work/jaipuria-science-grade5/">See the book it comes from</a></div>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -298,7 +314,7 @@ const comicSizes = sizes(comics.length);
       <div class="sys-grid">
         {systems.map((s) => (
           <article class="sys">
-            <a class="sys-pic" href={s.demo ?? s.code} target="_blank" rel="noopener"><img src={s.image} alt={s.alt} loading="lazy" /></a>
+            <a class="sys-pic" href={s.demo ?? s.code} target="_blank" rel="noopener"><img {...pic(s.image, '(max-width: 900px) 360px, 400px')} alt={s.alt} loading="lazy" /></a>
             <div class="sys-body">
               <h3>{s.name}</h3>
               <p>{s.line}</p>
@@ -332,7 +348,7 @@ const comicSizes = sizes(comics.length);
       <h3 class="sub-head" id="kits">Print design</h3>
       <a class="kits" href={`/work/${kits.id}/`}>
         <span class="kits-pics" aria-hidden="true">
-          {['kit-nur-cover', 'kit-c6-cover', 'kit-c6-grid', 'kit-c9-grid'].map((n) => <img src={`/work/${n}.webp`} alt="" loading="lazy" />)}
+          {['kit-nur-cover', 'kit-c6-cover', 'kit-c6-grid', 'kit-c9-grid'].map((n) => <img {...pic(`/work/${n}.webp`, '(max-width: 560px) 160px, 200px')} alt="" loading="lazy" />)}
         </span>
         <span class="kits-body">
           <strong>{kits.data.title}</strong>
@@ -436,7 +452,7 @@ const comicSizes = sizes(comics.length);
     overflow: hidden;
     background-image:
       radial-gradient(52rem 38rem at 78% 28%, rgba(122, 92, 255, 0.22), transparent 62%),
-      radial-gradient(36rem 26rem at 8% 100%, rgba(255, 197, 49, 0.10), transparent 60%);
+      radial-gradient(36rem 22rem at 8% calc(100% - 14rem), rgba(255, 197, 49, 0.09), transparent 60%);
   }
   .hero-top { padding-block: clamp(2rem, 4vw, 3.25rem) clamp(0.75rem, 1.5vw, 1.25rem); }
   .hello { color: var(--sun); font-weight: 600; margin: 0 0 1.1rem; font-size: 1.1rem; }
@@ -470,14 +486,15 @@ const comicSizes = sizes(comics.length);
   .inline-link { color: var(--sun); text-decoration: underline; text-underline-offset: 3px; }
   #experience, #about { border-top: 1px solid var(--line); }
 
-  /* har section ke peeche halki roshni, usi ke kaam ke rang se */
-  .glow-videos { background-image: radial-gradient(48rem 30rem at 92% 0%, rgba(40, 200, 220, 0.10), transparent 60%); }
-  .glow-books  { background-image: radial-gradient(50rem 32rem at 0% 0%, rgba(255, 150, 60, 0.13), transparent 62%); }
-  .glow-comics { background-image: radial-gradient(46rem 30rem at 100% 8%, rgba(236, 72, 153, 0.13), transparent 62%); }
-  .glow-ads    { background-image: radial-gradient(48rem 30rem at 8% 0%, rgba(180, 82, 44, 0.15), transparent 60%); }
+  /* har section ke peeche halki roshni, usi ke kaam ke rang se.
+     Kendra section ke andar (20rem neeche) hai: kinaare pe hota to upar seedhi kati hui lakeer dikhti thi */
+  .glow-videos { background-image: radial-gradient(48rem 30rem at 92% 20rem, rgba(40, 200, 220, 0.10), transparent 60%); }
+  .glow-books  { background-image: radial-gradient(50rem 32rem at 0% 20rem, rgba(255, 150, 60, 0.13), transparent 62%); }
+  .glow-comics { background-image: radial-gradient(46rem 30rem at 100% 20rem, rgba(236, 72, 153, 0.13), transparent 62%); }
+  .glow-ads    { background-image: radial-gradient(48rem 30rem at 8% 20rem, rgba(180, 82, 44, 0.15), transparent 60%); }
 
-  .glow-campaign { background-image: radial-gradient(48rem 30rem at 92% 0%, rgba(232, 169, 107, 0.14), transparent 60%); }
-  .glow-systems { background-image: radial-gradient(48rem 30rem at 92% 0%, rgba(122, 92, 255, 0.16), transparent 60%); }
+  .glow-campaign { background-image: radial-gradient(48rem 30rem at 92% 20rem, rgba(232, 169, 107, 0.14), transparent 60%); }
+  .glow-systems { background-image: radial-gradient(48rem 30rem at 92% 20rem, rgba(122, 92, 255, 0.16), transparent 60%); }
 
   /* ---------- campaign: film badi, bagal me soch, neeche 6 frames ---------- */
   .camp { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.25rem; align-items: center; }
@@ -493,6 +510,40 @@ const comicSizes = sizes(comics.length);
     transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
   }
   .camp-frames img:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--sun); }
+
+  /* ---------- ads: chaar film, bagal me baat; neeche photo -> frame ---------- */
+  .ads-top { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 2.25rem; align-items: center; }
+  .vgrid.ads-films { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ads-side .ad-note { margin-top: 0; }
+  .ads-side .ad-facts { margin-top: 1.5rem; grid-template-columns: 1fr 1fr; }
+  .ads-side .hero-cta { margin-top: 1.6rem; }
+  .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .pair { margin: 0; min-width: 0; }
+  /* dono photo ek hi oonchai pe: chaudai unke asli aakaar ke hisaab se (3:4 aur 9:16) */
+  .pair-in { position: relative; display: grid; grid-template-columns: 0.7fr 0.5585fr; gap: 0.5rem; }
+  .pair-a, .pair-b { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .pair-a { aspect-ratio: 0.7; }
+  .pair-b { aspect-ratio: 0.5585; }
+  .pair-in img { width: 100%; height: 100%; object-fit: cover; }
+  .pair-in em {
+    position: absolute; left: 0.6rem; bottom: 0.6rem;
+    padding: 0.32rem 0.6rem; border-radius: 999px;
+    background: rgba(12, 13, 34, .82); color: #fff;
+    font-style: normal; font-weight: 600; font-size: 0.78rem; line-height: 1;
+  }
+  .pair-b em { background: var(--sun); color: var(--sun-ink); }
+  .pair-go {
+    position: absolute; top: 50%; left: calc(0.7 / 1.2585 * 100%);
+    translate: -50% -50%;
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+    border-radius: 50%; background: var(--sun); color: var(--sun-ink);
+    box-shadow: 0 0 0 5px var(--night);
+  }
+  .pair figcaption { margin-top: 0.7rem; font-weight: 620; }
+
+  .chapter { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.25rem; align-items: center; }
+  .chapter :global(.vcard) { width: 100%; }
+  .chapter .hero-cta { margin-top: 1.6rem; }
 
   .sub-first { margin-top: 0; }
   .all-reels { margin-top: 1.5rem; }
@@ -534,7 +585,6 @@ const comicSizes = sizes(comics.length);
   /* ads ke neeche: pehle numbers (jo nazar me aa jaate hain), phir do lines */
   .ad-note { max-width: 62ch; margin: 1rem 0 0; color: var(--night-dim); line-height: 1.65; }
   .ad-note strong { color: var(--sun); font-weight: 700; }
-  .ad-note + .hero-cta { margin-top: 1.8rem; }
 
   .ad-facts {
     display: grid;
@@ -558,10 +608,17 @@ const comicSizes = sizes(comics.length);
 
   /* ---------- page ka naksha, hero ke theek baad ---------- */
   .index-sec { padding-block: clamp(2.25rem, 4vw, 3rem); }
-  .index-lead { margin: 0 0 1.1rem; color: var(--night-dim); font-size: 0.95rem; }
+  .index-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 1.25rem; }
+  .glance { padding: 1.35rem 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(160deg, #24265a, var(--raised) 60%); }
+  .glance h2 { font-weight: 720; font-size: 1.2rem; letter-spacing: -0.015em; }
+  .glance dl { margin: 0.9rem 0 0; display: grid; gap: 0.75rem; }
+  .glance dl > div { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.75rem; }
+  .glance dt { font-size: 0.86rem; line-height: 1.5; color: var(--ink-3); }
+  .glance dd { margin: 0; text-wrap: balance; font-weight: 620; font-size: 0.98rem; line-height: 1.35; }
+  .glance dd span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--ink-2); }
   .index-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
   .ix {
@@ -583,8 +640,8 @@ const comicSizes = sizes(comics.length);
     box-shadow: 0 12px 26px rgba(0,0,0,.28);
   }
   .ix-thumb {
-    flex: 0 0 3.25rem;
-    width: 3.25rem;
+    flex: 0 0 4.25rem;
+    width: 4.25rem;
     aspect-ratio: 1;
     border-radius: 7px;
     overflow: hidden;
@@ -613,7 +670,6 @@ const comicSizes = sizes(comics.length);
     grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr));
     gap: 2rem 1.1rem;
   }
-  .vgrid-mixed { grid-template-columns: minmax(0, 40rem); }
   .sub-head { font-weight: 680; font-size: 1.35rem; letter-spacing: -0.015em; margin: 3.5rem 0 1.25rem; }
 
   /* ---------- experience + about ---------- */
@@ -672,16 +728,21 @@ const comicSizes = sizes(comics.length);
     .hero-h1 .hl { display: inline; white-space: normal; overflow: visible; }
     .hero-h1 .hl > span { display: inline; }
     .about { grid-template-columns: 1fr; gap: 3rem; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
-    .stats div:first-child { grid-column: 1 / -1; }
-    .stats div:first-child dd { font-size: 3.4rem; }
-    .vgrid-mixed { grid-template-columns: 1fr; }
-    .camp, .kits { grid-template-columns: 1fr; gap: 1.5rem; }
+    /* 6 number = 3 x 2, koi akela nahi bachta */
+    .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 1.4rem 1rem; }
+    .stats div { justify-content: flex-end; }
+    .stats dd { font-size: clamp(2rem, 9.4vw, 3.4rem); }
+    .stats dt { font-size: 0.8rem; line-height: 1.3; margin-top: 0.3rem; }
+    .camp, .kits, .ads-top, .chapter, .index-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
     .sys-grid { grid-template-columns: 1fr; }
-    .index-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
     .camp-frames { grid-template-columns: 1fr 1fr; }
+    .vgrid.ads-films { grid-template-columns: 1fr 1fr; }
+    /* phone pe teeno jode ek line me, ungli se khiskao: warna page 900px lamba ho jaata */
+    .pairs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.9rem; margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; scrollbar-width: none; }
+    .pairs::-webkit-scrollbar { display: none; }
+    .pair { flex: 0 0 84%; scroll-snap-align: start; }
     .index-grid { gap: 0.6rem; }
     .ix { padding: 0.55rem; gap: 0.6rem; }
     .ix-thumb { flex-basis: 2.6rem; width: 2.6rem; }

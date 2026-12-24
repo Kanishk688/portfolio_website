@@ -123,7 +123,7 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
     left: 50%; top: 50%;
     translate: -50% -50%;
     display: grid; place-items: center;
-    width: 3.5rem; height: 3.5rem;
+    width: 3rem; height: 3rem;
     border-radius: 50%;
     background: var(--sun);
     color: var(--sun-ink);
@@ -142,8 +142,8 @@ const reels = row.map((r) => ({ ...r, v: videos.find((v) => v.id === r.id)! }));
     0% { transform: scale(1); opacity: .8; }
     70%, 100% { transform: scale(1.75); opacity: 0; }
   }
-  .lv1 .reel-play { width: 3rem; height: 3rem; }
-  .lv2 .reel-play { width: 2.6rem; height: 2.6rem; }
+  .lv1 .reel-play { width: 2.7rem; height: 2.7rem; }
+  .lv2 .reel-play { width: 2.4rem; height: 2.4rem; }
   .lv2 .reel-play svg { width: 19px; height: 19px; }
   .lv1 .reel-play::before { animation-delay: .5s; }
   .lv2 .reel-play::before { animation-delay: 1s; }

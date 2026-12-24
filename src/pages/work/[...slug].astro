@@ -10,6 +10,7 @@ import VideoCard from '../../components/VideoCard.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { kindOf } from '../../data/kinds';
 import { videos } from '../../data/videos';
+import { pic } from '../../data/pic';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -62,6 +63,11 @@ const more = (sameKind.length ? sameKind : all
 const moreTitle = sameKind.length ? kind.more : 'More work';
 
 let idx = 0;
+// Photo screen pe kitni chaudi hai: 4 column (comic, panne), 2 column (campaign), warna 3
+const plateSize = (chapter: string) =>
+  isComic || d.medium === 'layout' ? '(max-width: 560px) 340px, 300px'
+  : d.medium === 'campaign' && !tall.includes(chapter) ? '(max-width: 820px) 340px, 600px'
+  : '(max-width: 560px) 340px, 400px';
 ---
 
 <Layout title={`${title} — Kanishk Verma`} description={d.summary} image={d.cover}>
@@ -118,7 +124,7 @@ let idx = 0;
               <figure class="plate">
                 <button type="button" class="plate-btn" aria-label="View larger">
                   <img
-                    src={img.src}
+                    {...pic(img.src, plateSize(group.chapter))}
                     alt={img.caption ?? d.title}
                     data-idx={idx++}
                     data-caption={img.caption ?? ''}
@@ -199,7 +205,8 @@ let idx = 0;
       if (!box || !img || !cap || !count) return;
 
       const els = Array.from(document.querySelectorAll<HTMLImageElement>('.lightbox-img'));
-      const list = els.map((el) => ({ src: el.currentSrc || el.src, caption: el.dataset.caption || '' }));
+      const list = els.map((el) => ({ src: el.src,   /* src = poori badi photo; chhoti wali srcset me hai */
+        caption: el.dataset.caption || '' }));
       let cur = 0;
       let lastFocus: HTMLElement | null = null;
 

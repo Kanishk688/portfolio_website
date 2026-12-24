@@ -8,13 +8,15 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import { videos } from '../data/videos';
 import { systems } from '../data/systems';
+import { bento, newest } from '../data/bento';
 
 const all = await getCollection('projects');
-const newest = (a: any, b: any) => b.data.date.getTime() - a.data.date.getTime();
 const books = all.filter((p) => p.data.medium === 'illustration').sort(newest);
 const comics = all.filter((p) => p.data.medium === 'comics').sort(newest);
 const campaigns = all.filter((p) => p.data.medium === 'campaign').sort(newest);
 const layouts = all.filter((p) => p.data.medium === 'layout').sort(newest);
+const bookSizes = bento(books.length);
+const comicSizes = bento(comics.length);
 ---
 
 <Layout title="All work — Kanishk Verma">
@@ -25,9 +27,9 @@ const layouts = all.filter((p) => p.data.medium === 'layout').sort(newest);
         One real estate campaign, {videos.length} videos, {books.length} textbooks, {comics.length} comics, 13 activity kits and {systems.length} code projects.
         Click a video to watch it, or a card to see everything inside.
       </p>
-      <h2 class="h-section" style="margin-top:3rem;">Campaign</h2>
-      <div class="proj-grid" style="margin-top:1.5rem;">
-        {campaigns.map((p) => <ProjectCard p={p} />)}
+      <h2 class="h-section" style="margin-top:3rem;">Campaign and print design</h2>
+      <div class="duo">
+        {[...campaigns, ...layouts].map((p) => <ProjectCard p={p} size="is-wide" />)}
       </div>
       <h2 class="h-section" style="margin-top:4rem;">Videos</h2>
       <div class="vgrid">
@@ -39,16 +41,12 @@ const layouts = all.filter((p) => p.data.medium === 'layout').sort(newest);
   <section class="sec-w">
     <div class="wrap">
       <h2 class="h-section">Textbook illustration</h2>
-      <div class="proj-grid" style="margin-top:1.5rem;">
-        {books.map((p) => <ProjectCard p={p} />)}
+      <div class="bento" style="margin-top:1.5rem;">
+        {books.map((p, i) => <ProjectCard p={p} size={bookSizes[i]} />)}
       </div>
       <h2 class="h-section" style="margin-top:4rem;">Comics</h2>
-      <div class="proj-grid" style="margin-top:1.5rem;">
-        {comics.map((p) => <ProjectCard p={p} />)}
-      </div>
-      <h2 class="h-section" style="margin-top:4rem;">Print design</h2>
-      <div class="proj-grid" style="margin-top:1.5rem;">
-        {layouts.map((p) => <ProjectCard p={p} />)}
+      <div class="bento" style="margin-top:1.5rem;">
+        {comics.map((p, i) => <ProjectCard p={p} size={comicSizes[i]} />)}
       </div>
       <h2 class="h-section" style="margin-top:4rem;">Systems and code</h2>
       <ul class="code-list">
@@ -62,6 +60,8 @@ const layouts = all.filter((p) => p.data.medium === 'layout').sort(newest);
 
 <style>
   .sec-w { padding-block: 3.5rem; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem 1.4rem; margin-top: 1.5rem; }
+  .duo :global(.proj-card) { aspect-ratio: 16 / 8; }
   .code-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; max-width: 60ch; }
   .code-list a { display: block; font-weight: 680; font-size: 1.15rem; color: var(--sun); text-decoration: underline; text-underline-offset: 3px; }
   .code-list span { color: var(--ink-2); }
